@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Desafío del Profesor — Ingeniería de Software I</title>
+<style>
+  :root{
+    --bg0:#070b1f; --txt:#e8ecff; --muted:#9aa5d6;
+    --neon:#3df5ff; --neon2:#b388ff; --good:#27e8a7; --bad:#ff5d73; --gold:#ffd84d;
+    --glass:rgba(255,255,255,.06); --glass-bd:rgba(255,255,255,.14);
+    --eI:#4aa8ff; --eII:#33e08a; --eIII:#ffa53d; --eIV:#c08bff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;min-height:100%}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--txt);
+    background:var(--bg0);overflow-x:hidden;position:relative;min-height:100vh}
+  .mono{font-family:ui-monospace,"Cascadia Code",Consolas,monospace}
+  .aurora{position:fixed;inset:0;z-index:0;overflow:hidden;filter:blur(60px);opacity:.5}
+  .aurora span{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:float 18s ease-in-out infinite}
+  .aurora .a1{width:55vw;height:55vw;left:-10vw;top:-15vh;background:radial-gradient(circle,#2a6cff,transparent 60%)}
+  .aurora .a2{width:50vw;height:50vw;right:-10vw;top:8vh;background:radial-gradient(circle,#b388ff,transparent 60%);animation-delay:-4s}
+  .aurora .a3{width:48vw;height:48vw;left:18vw;bottom:-20vh;background:radial-gradient(circle,#27e8a7,transparent 60%);animation-delay:-8s}
+  .aurora .a4{width:40vw;height:40vw;right:5vw;bottom:-10vh;background:radial-gradient(circle,#ff6ec7,transparent 60%);animation-delay:-12s}
+  @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(4vw,3vh) scale(1.1)}66%{transform:translate(-3vw,-2vh) scale(.95)}}
+  .grid-bg{position:fixed;inset:0;z-index:0;opacity:.09;
+    background-image:linear-gradient(var(--neon) 1px,transparent 1px),linear-gradient(90deg,var(--neon) 1px,transparent 1px);
+    background-size:46px 46px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
+  .wrap{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:16px 16px 70px}
+  .glass{background:var(--glass);border:1px solid var(--glass-bd);border-radius:22px;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+  h1,h2{margin:0}
+  .title{font-size:clamp(25px,6vw,44px);font-weight:900;letter-spacing:.5px;line-height:1.05;
+    background:linear-gradient(90deg,var(--neon),var(--neon2) 60%,#ff6ec7);-webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 24px rgba(61,245,255,.25)}
+  .subtitle{color:var(--muted);margin-top:8px;font-size:15px}
+  .kicker{letter-spacing:3px;font-size:12px;color:var(--neon);text-transform:uppercase}
+  /* Profesor */
+  .prof-stage{display:flex;gap:14px;align-items:flex-end;margin:14px 0 6px}
+  .prof{width:104px;height:124px;flex:0 0 auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.5))}
+  .prof.bob{animation:bob 3s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .prof .arm{transform-origin:118px 150px}
+  .prof.talk .arm{animation:wave 1.4s ease-in-out infinite}
+  @keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+  .bubble{position:relative;flex:1;padding:14px 16px;border-radius:18px;
+    background:rgba(255,255,255,.10);border:1px solid var(--glass-bd);font-size:15.5px;line-height:1.45}
+  .bubble:after{content:"";position:absolute;left:-9px;bottom:22px;width:18px;height:18px;
+    background:rgba(255,255,255,.10);border-left:1px solid var(--glass-bd);border-bottom:1px solid var(--glass-bd);transform:rotate(45deg)}
+  .prof-name{font-weight:800;color:var(--neon);font-size:13px;display:block;margin-bottom:3px}
+  /* Botones */
+  .btn{appearance:none;border:1px solid var(--glass-bd);background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+    color:var(--txt);padding:13px 16px;border-radius:15px;font-size:15px;font-weight:700;cursor:pointer;
+    transition:transform .12s,box-shadow .2s,background .2s;width:100%;text-align:left}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(61,245,255,.18)}
+  .btn:active{transform:translateY(0)}
+  .btn.primary{background:linear-gradient(120deg,var(--neon),var(--neon2));color:#06122b;border:none;text-align:center}
+  .btn.ghost{text-align:center}
+  .btn.sm{width:auto;padding:9px 14px;font-size:13.5px;border-radius:12px}
+  .modes{display:grid;gap:12px;margin-top:18px}
+  .mode-card{display:flex;gap:14px;align-items:center}
+  .mode-ico{width:46px;height:46px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;background:rgba(61,245,255,.12);border:1px solid var(--glass-bd);font-size:22px}
+  .mode-card b{font-size:16px}
+  .mode-card small{color:var(--muted);display:block;font-weight:500;margin-top:2px}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .spacer{flex:1}
+  /* HUD */
+  .hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-weight:800}
+  .pill{background:rgba(255,255,255,.07);border:1px solid var(--glass-bd);padding:7px 11px;border-radius:999px;font-size:13.5px;white-space:nowrap}
+  .hearts{letter-spacing:2px;font-size:16px}
+  .combo{color:var(--gold)}
+  .progress{flex:1 1 120px;height:11px;min-width:100px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;border:1px solid var(--glass-bd)}
+  .progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--neon),var(--neon2));transition:width .4s}
+  /* Pregunta */
+  .qcard{padding:18px}
+  .qtag{display:inline-flex;gap:7px;align-items:center;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:5px 11px;border-radius:999px;margin-bottom:8px}
+  .qtag.sit{background:rgba(255,165,61,.16);color:var(--eIII);border:1px solid rgba(255,165,61,.4)}
+  .qtag.teo{background:rgba(61,245,255,.14);color:var(--neon);border:1px solid rgba(61,245,255,.4)}
+  .qtag.par{background:rgba(192,139,255,.18);color:var(--eIV);border:1px solid rgba(192,139,255,.45)}
+  .topicline{font-size:12px;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .topicline .dot{width:10px;height:10px;border-radius:50%}
+  .ctx{background:rgba(0,0,0,.22);border-left:3px solid var(--eIII);padding:12px 14px;border-radius:10px;margin-bottom:6px;font-size:15px;line-height:1.5;color:#dfe6ff}
+  .qtext{font-size:18.5px;font-weight:800;line-height:1.35}
+  .diagram{margin:12px 0 4px;display:flex;justify-content:center}
+  .diagram svg{max-width:100%;height:auto;background:rgba(0,0,0,.18);border:1px solid var(--glass-bd);border-radius:14px;padding:8px}
+  .opts{display:grid;gap:10px;margin-top:14px}
+  .opt{position:relative;display:flex;gap:12px;align-items:flex-start;padding:13px;border-radius:14px;
+    background:rgba(255,255,255,.05);border:1px solid var(--glass-bd);cursor:pointer;transition:.15s;font-size:15.5px;line-height:1.4}
+  .opt:hover{background:rgba(255,255,255,.10);transform:translateX(3px)}
+  .opt .lk{flex:0 0 auto;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-weight:900;
+    background:rgba(61,245,255,.16);color:var(--neon);border:1px solid var(--glass-bd)}
+  .opt.correct{background:rgba(39,232,167,.16);border-color:var(--good)}
+  .opt.correct .lk{background:var(--good);color:#04201a}
+  .opt.wrong{background:rgba(255,93,115,.14);border-color:var(--bad)}
+  .opt.wrong .lk{background:var(--bad);color:#2b0008}
+  .opt.disabled{pointer-events:none;opacity:.6}
+  .opt.disabled.correct,.opt.disabled.wrong{opacity:1}
+  .explain{margin-top:14px;padding:14px;border-radius:14px;background:rgba(123,227,107,.10);border:1px solid rgba(123,227,107,.35);font-size:15px;line-height:1.5;display:none}
+  .explain.bad{background:rgba(255,93,115,.10);border-color:rgba(255,93,115,.35)}
+  .explain.show{display:block;animation:pop .3s}
+  .explain b{color:#fff}
+  @keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .verdict{font-weight:900;font-size:16px;margin-bottom:6px}
+  .next-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .shake{animation:shake .45s}
+  @keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
+  /* listas eje/tema */
+  .eje-head{margin:20px 0 8px;font-size:13px;font-weight:900;letter-spacing:2px;text-transform:uppercase;padding-left:10px;border-left:4px solid;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .eje-head .play{font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px;cursor:pointer;border:1px solid var(--glass-bd);background:rgba(255,255,255,.08);color:var(--txt)}
+  .topic-grid{display:grid;gap:10px;grid-template-columns:1fr}
+  @media(min-width:620px){.topic-grid{grid-template-columns:1fr 1fr}}
+  .topic-btn{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .topic-btn .cnt{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.10);color:var(--muted)}
+  .search{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--glass-bd);background:rgba(0,0,0,.25);color:var(--txt);font-size:15px;margin:6px 0 4px}
+  .search::placeholder{color:var(--muted)}
+  /* resultado */
+  .result-num{font-size:clamp(54px,16vw,92px);font-weight:900;line-height:1;
+    background:linear-gradient(90deg,var(--gold),#ff9d54);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .bd-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+  .bd-row .nm{flex:1;font-weight:700;font-size:14px}
+  .bd-bar{flex:0 0 100px;height:9px;background:rgba(255,255,255,.10);border-radius:999px;overflow:hidden}
+  .bd-bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--good),var(--neon))}
+  .bd-row .sc{width:50px;text-align:right;font-weight:800;font-size:13px}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+  .center{text-align:center}.mt{margin-top:14px}.hide{display:none!important}
+  .fade{animation:fade .35s}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:26px;line-height:1.6}
+  .badge-emoji{font-size:30px}
+  .chip{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--glass-bd);margin:3px 4px 0 0;color:var(--muted)}
+  /* modal */
+  .modal-bg{position:fixed;inset:0;z-index:60;background:rgba(4,8,22,.7);display:grid;place-items:center;padding:20px;animation:fade .2s}
+  .modal{max-width:380px;width:100%;padding:22px;text-align:center}
+  .modal h3{margin:0 0 8px;font-size:19px}
+</style>
+</head>
+<body>
+<div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span></div>
+<div class="grid-bg"></div>
+<canvas id="confetti"></canvas>
+<div class="wrap" id="app"></div>
+<div id="modalRoot"></div>
+
+<script>
+/* ============================================================
+   EL DESAFÍO DEL PROFESOR — Ingeniería de Software I (UCP)
+   Profesor: Prof. Syniuk
+   Contenido basado en los apuntes de Notion del estudiante.
+   Cada objeto: correcta en índice 0 (se baraja en runtime).
+   Campos: eje, topic, emoji, ctx?(situación), dia?(diagrama),
+           q, opts[4], correct, explain.
+   ============================================================ */
+const EJES = {
+  I:  {name:"Ingeniería de Software", color:"var(--eI)", ico:"🔵"},
+  II: {name:"Objetivos y Requerimientos", color:"var(--eII)", ico:"🟢"},
+  III:{name:"Análisis Estructurado y OO", color:"var(--eIII)", ico:"🟠"},
+  IV: {name:"Metodologías Ágiles", color:"var(--eIV)", ico:"🟣"}
+};
+const EJE_ORDER = ["I","II","III","IV"];
+
+const QUESTIONS = [
+/* ==================== EJE I ==================== */
+{eje:"I",topic:"Concepto de Ingeniería de Software",emoji:"🏗️",
+ q:"¿Qué es la Ingeniería de Software y por qué surgió?",
+ opts:[
+  "Una disciplina de ingeniería que abarca todos los aspectos de la producción de software con un enfoque sistemático y disciplinado; surgió por la «crisis del software».",
+  "El arte de programar rápido sin planificación ni documentación.",
+  "Una rama del hardware dedicada a fabricar microprocesadores.",
+  "Un lenguaje de programación orientado a objetos."],
+ correct:0,
+ explain:"Es la disciplina que aplica un enfoque sistemático, disciplinado y cuantificable al desarrollo, operación y mantenimiento del software. Surgió por la crisis del software: la programación artesanal generaba sistemas caros, tardíos y poco confiables."},
+
+{eje:"I",topic:"Capas de la Ingeniería de Software",emoji:"🧱",
+ q:"Según Pressman, la Ingeniería de Software es una «tecnología en capas». ¿Cuáles son, desde la base?",
+ opts:[
+  "Enfoque de calidad (base), proceso, métodos y herramientas.",
+  "Hardware, software, firmware y red.",
+  "Análisis, diseño, codificación y pruebas.",
+  "Cascada, incremental, espiral y ágil."],
+ correct:0,
+ explain:"Pressman describe la IS como tecnología en capas apoyada en un enfoque de calidad (la base), sobre el que se asientan el proceso, los métodos y las herramientas."},
+
+{eje:"I",topic:"Características del Software",emoji:"💿",
+ q:"¿Cuál de estas afirmaciones describe correctamente al software?",
+ opts:[
+  "Es lógico (no físico), no se desgasta pero se deteriora con los cambios, se desarrolla (no se fabrica) y gran parte es a medida.",
+  "Se fabrica en serie en una línea de montaje, igual que las piezas mecánicas.",
+  "Se desgasta físicamente con el uso y hay que reemplazarlo por óxido.",
+  "Una vez escrito no puede modificarse de ninguna manera."],
+ correct:0,
+ explain:"El software es un conjunto de programas, datos y documentación. Es lógico, no se desgasta físicamente (pero se deteriora con los cambios mal gestionados), se desarrolla en lugar de fabricarse y gran parte se construye a medida."},
+
+{eje:"I",topic:"Concepto de Sistema",emoji:"🧩",
+ q:"¿Qué es un sistema y qué propiedades tiene?",
+ opts:[
+  "Un conjunto de elementos interrelacionados con un objetivo común (entradas, proceso, salidas, retroalimentación, frontera, entorno); propiedades: sinergia, jerarquía, homeostasis y equifinalidad.",
+  "Únicamente la base de datos de una organización.",
+  "Un solo programa que funciona de forma aislada, sin entorno.",
+  "El cableado y los servidores físicos, sin las personas."],
+ correct:0,
+ explain:"Un sistema reúne elementos interrelacionados con un objetivo común (entradas, proceso, salidas, retroalimentación, frontera y entorno). Sus propiedades clásicas son sinergia, jerarquía, homeostasis y equifinalidad."},
+
+{eje:"I",topic:"Stakeholders",emoji:"👥",
+ q:"¿Qué es un stakeholder (interesado)?",
+ opts:[
+  "Toda persona afectada o involucrada en el sistema: cliente, usuario, gerente, equipo, entes reguladores, etc.",
+  "Solamente el programador que escribe el código.",
+  "Únicamente el dueño de la empresa que paga el proyecto.",
+  "El proveedor de hardware exclusivamente."],
+ correct:0,
+ explain:"Un stakeholder es cualquier interesado o afectado por el sistema: clientes, usuarios, gerentes, el equipo de desarrollo e incluso entes reguladores (p. ej. AFIP si el software factura)."},
+
+{eje:"I",topic:"Proceso de Software",emoji:"⚙️",
+ q:"¿Cuáles son las actividades MARCO del proceso de software?",
+ opts:[
+  "Comunicación, planeación, modelado, construcción y despliegue.",
+  "Riesgos, calidad, configuración, mediciones y cambios.",
+  "Inicio, elaboración, construcción y transición.",
+  "Análisis, diseño, programación, prueba y entrega."],
+ correct:0,
+ explain:"El proceso de software es el marco de actividades para construirlo. Las actividades MARCO son: comunicación, planeación, modelado, construcción y despliegue. Las sombrilla (riesgos, calidad, configuración, cambios) atraviesan todo el proceso."},
+
+{eje:"I",topic:"Actividades marco vs sombrilla",emoji:"☂️",
+ ctx:"En una clase, el profesor pone dos columnas: en una anota «comunicación, planeación, modelado, construcción, despliegue»; en la otra «gestión de riesgos, calidad, configuración y cambios», y dice que estas últimas «atraviesan todo el proceso».",
+ q:"¿Qué distinción está marcando?",
+ opts:[
+  "Actividades marco (etapas principales) frente a actividades sombrilla (transversales a todo el proceso).",
+  "Requerimientos funcionales frente a no funcionales.",
+  "Verificación frente a validación.",
+  "Modelo predictivo frente a modelo adaptativo."],
+ correct:0,
+ explain:"Las actividades marco son las etapas principales del proceso; las sombrilla (transversales) lo acompañan de punta a punta: gestión de riesgos, aseguramiento de calidad, gestión de configuración, mediciones y control de cambios."},
+
+{eje:"I",topic:"Ciclo de vida, proceso y modelo",emoji:"🔄",
+ q:"¿Cuál es la diferencia entre ciclo de vida, proceso y modelo de proceso?",
+ opts:[
+  "Ciclo de vida = etapas del software; proceso = actividades para producirlo; modelo = forma concreta de ordenar esas etapas (cascada, incremental…).",
+  "Son tres nombres distintos para exactamente lo mismo.",
+  "Ciclo de vida es el código; proceso es el diseño; modelo es la base de datos.",
+  "Ciclo de vida lo define el cliente; proceso, el gerente; modelo, el programador."],
+ correct:0,
+ explain:"El ciclo de vida son las etapas por las que pasa el software (de la concepción al retiro); el proceso es el conjunto de actividades para producirlo; el modelo de proceso es la manera concreta de ordenar esas etapas (cascada, incremental, espiral, etc.)."},
+
+{eje:"I",topic:"Ciclo de vida del software",emoji:"♻️",dia:"ciclovida",
+ q:"El ciclo de vida del software suele representarse en 6 fases. ¿Cuál es el orden correcto?",
+ opts:[
+  "Comunicación → Planificación → Modelado → Construcción → Despliegue → Mantenimiento.",
+  "Mantenimiento → Despliegue → Construcción → Modelado → Planificación → Comunicación.",
+  "Modelado → Comunicación → Construcción → Planificación → Mantenimiento → Despliegue.",
+  "Construcción → Pruebas → Comunicación → Diseño → Entrega → Cierre."],
+ correct:0,
+ explain:"El ciclo va de la comunicación al mantenimiento: Comunicación → Planificación → Modelado → Construcción → Despliegue → Mantenimiento. El mantenimiento realimenta el ciclo (evolución del software)."},
+
+{eje:"I",topic:"Mantenimiento Correctivo",emoji:"🔧",
+ q:"¿Qué es el mantenimiento CORRECTIVO?",
+ opts:[
+  "Corregir errores o defectos detectados en el software.",
+  "Adaptar el software a un nuevo entorno (hardware, SO, normativa).",
+  "Mejorar o agregar funcionalidades a pedido del usuario.",
+  "Anticiparse a fallos futuros mediante reingeniería."],
+ correct:0,
+ explain:"El mantenimiento correctivo repara errores o defectos que se detectan en el software ya en uso. Es uno de los cuatro tipos junto con el adaptativo, el perfectivo y el preventivo."},
+
+{eje:"I",topic:"Mantenimiento Adaptativo",emoji:"🌐",
+ q:"¿Qué busca el mantenimiento ADAPTATIVO?",
+ opts:[
+  "Adaptar el software a un nuevo entorno: hardware, sistema operativo, normativa o tecnología.",
+  "Corregir errores detectados durante el uso.",
+  "Agregar mejoras o nuevas funciones pedidas por el usuario.",
+  "Hacer reingeniería preventiva para evitar fallos futuros."],
+ correct:0,
+ explain:"El mantenimiento adaptativo modifica el software para que siga funcionando ante cambios del entorno: nuevo hardware, sistema operativo, normativa legal o tecnología."},
+
+{eje:"I",topic:"Mantenimiento Perfectivo",emoji:"✨",
+ q:"¿En qué consiste el mantenimiento PERFECTIVO?",
+ opts:[
+  "Agregar mejoras o nuevas funcionalidades, o mejorar el rendimiento, a pedido del usuario.",
+  "Corregir errores que provocan fallas.",
+  "Adaptar el sistema a un nuevo sistema operativo.",
+  "Reescribir código viejo de forma preventiva."],
+ correct:0,
+ explain:"El mantenimiento perfectivo incorpora mejoras y nuevas funciones, u optimiza el rendimiento, según lo que pide el usuario una vez que el sistema está en uso."},
+
+{eje:"I",topic:"Mantenimiento Preventivo",emoji:"🛡️",
+ q:"¿Qué es el mantenimiento PREVENTIVO (o reingeniería)?",
+ opts:[
+  "Modificar el software para anticiparse a problemas futuros y facilitar su mantenibilidad, antes de que ocurran fallas.",
+  "Corregir un error ya reportado por el usuario.",
+  "Adaptar el sistema a una nueva ley.",
+  "Agregar una función nueva pedida por el cliente."],
+ correct:0,
+ explain:"El mantenimiento preventivo (reingeniería) interviene el software de forma anticipada para evitar fallas futuras y mejorar su mantenibilidad, sin que haya un error reportado. El mantenimiento suele ser la etapa más costosa."},
+
+{eje:"I",topic:"Gestión de Proyectos: las 4 P",emoji:"📋",
+ q:"¿Cuáles son las 4 P de la gestión de proyectos de software?",
+ opts:[
+  "Personal (la más importante), Producto, Proceso y Proyecto.",
+  "Planificación, Presupuesto, Pruebas y Producción.",
+  "Personas, Plata, Plazos y Papeles.",
+  "Producto, Programación, Prototipo y Plan."],
+ correct:0,
+ explain:"Las 4 P de Pressman son: Personal (lo más importante), Producto, Proceso y Proyecto. El factor humano es el más determinante del éxito."},
+
+{eje:"I",topic:"Restricción triple",emoji:"⚖️",
+ q:"¿Qué es la restricción triple en la gestión de proyectos?",
+ opts:[
+  "El equilibrio entre alcance, tiempo y costo (con la calidad en el centro): tocar uno afecta a los demás.",
+  "El equilibrio entre análisis, diseño y codificación.",
+  "La suma de requerimientos funcionales, no funcionales y de dominio.",
+  "La relación entre cliente, usuario y desarrollador."],
+ correct:0,
+ explain:"La restricción triple (o triángulo de hierro) vincula alcance, tiempo y costo, con la calidad en el centro: modificar uno de los tres impacta inevitablemente en los otros."},
+
+{eje:"I",topic:"Ley de Brooks",emoji:"👷",
+ ctx:"Un proyecto va muy atrasado. El gerente decide sumar de golpe varios programadores nuevos al equipo pensando que así terminarán antes. El resultado: el proyecto se atrasa todavía más.",
+ q:"¿Qué principio explica lo ocurrido?",
+ opts:[
+  "La ley de Brooks: agregar más programadores a un proyecto atrasado lo atrasa todavía más (por comunicación y curva de aprendizaje).",
+  "La ley de Moore sobre la duplicación de transistores.",
+  "El principio de Pareto (80/20).",
+  "La restricción triple de alcance, tiempo y costo."],
+ correct:0,
+ explain:"La ley de Brooks advierte que sumar personal a un proyecto que ya está atrasado lo retrasa aún más, por el costo de comunicación entre más personas y la curva de aprendizaje de los recién llegados."},
+
+{eje:"I",topic:"Atributos de un buen software",emoji:"⭐",
+ q:"Según Sommerville, ¿cuáles son atributos de un buen software?",
+ opts:[
+  "Mantenibilidad, confiabilidad/seguridad, eficiencia y usabilidad/aceptabilidad.",
+  "Rapidez de compilación, cantidad de líneas y color de la interfaz.",
+  "Precio bajo, marketing y soporte telefónico.",
+  "Uso de un único lenguaje y de una sola base de datos."],
+ correct:0,
+ explain:"Sommerville señala como atributos esenciales: mantenibilidad (fácil de evolucionar), confiabilidad y seguridad, eficiencia (buen uso de recursos) y usabilidad/aceptabilidad."},
+
+{eje:"I",topic:"Modelo en Cascada",emoji:"🌊",dia:"cascada",
+ q:"¿Qué caracteriza al modelo en cascada y cuándo conviene?",
+ opts:[
+  "Es lineal y secuencial (cada fase se completa antes de la siguiente) y entrega al final; conviene con requisitos estables y conocidos.",
+  "Entrega por incrementos funcionales sucesivos; conviene cuando se quiere valor temprano.",
+  "Es iterativo guiado por riesgos; conviene en sistemas sin precedentes.",
+  "Es evolutivo con prototipos; conviene cuando los requisitos son confusos."],
+ correct:0,
+ explain:"La cascada es secuencial: Requisitos → Diseño → Codificación → Pruebas → Mantenimiento, completando cada fase antes de la siguiente y entregando al final. Es rígida ante cambios, por eso conviene solo cuando los requisitos son estables y conocidos."},
+
+{eje:"I",topic:"Modelo Incremental",emoji:"🧱",
+ q:"¿Qué propone el modelo incremental?",
+ opts:[
+  "Entregar el software por incrementos funcionales sucesivos, con feedback y valor temprano para el cliente.",
+  "Entregar todo el sistema de una sola vez al final.",
+  "Basar el desarrollo exclusivamente en el análisis de riesgos.",
+  "Definir y congelar todos los requisitos antes de empezar."],
+ correct:0,
+ explain:"El incremental construye y entrega el sistema por incrementos funcionales sucesivos: el cliente recibe partes operativas de forma temprana y da feedback, sin esperar al final como en la cascada."},
+
+{eje:"I",topic:"Cascada vs Incremental",emoji:"🔁",
+ q:"¿Cuál es la diferencia central entre el modelo en cascada y el incremental?",
+ opts:[
+  "La cascada es secuencial y entrega todo al final (rígida ante cambios); la incremental entrega por incrementos funcionales con feedback y valor temprano.",
+  "Son lo mismo, solo cambia el nombre.",
+  "La incremental no permite ningún cambio y la cascada sí.",
+  "La cascada usa objetos y la incremental usa funciones."],
+ correct:0,
+ explain:"Cascada: secuencial, entrega final, rígida ante cambios. Incremental: entregas funcionales sucesivas, con retroalimentación y valor temprano que reduce el riesgo."},
+
+{eje:"I",topic:"Modelo Espiral",emoji:"🌀",
+ ctx:"El Estado encara un sistema totalmente nuevo, sin ejemplos previos de diseño, con requisitos poco claros y muchos riesgos desconocidos. Necesitan ir descubriendo y mitigando esos riesgos de forma iterativa antes de comprometerse al desarrollo completo.",
+ q:"¿Qué modelo de proceso conviene?",
+ opts:[
+  "El modelo espiral: iterativo guiado por el análisis de riesgos, apropiado para sistemas sin precedentes o de alto riesgo.",
+  "El modelo en cascada, porque conviene a requisitos estables.",
+  "El modelo incremental, porque entrega valor temprano.",
+  "El modelo por prototipos, porque solo sirve para interfaces."],
+ correct:0,
+ explain:"El espiral es iterativo y está impulsado por el análisis de riesgos: en cada vuelta identifica y mitiga riesgos. Es ideal para sistemas sin precedentes o de alto riesgo, donde los requisitos y peligros aún no se conocen."},
+
+{eje:"I",topic:"Modelo por Prototipos",emoji:"🧪",
+ q:"¿Cuándo conviene el modelo por prototipos (evolutivo)?",
+ opts:[
+  "Cuando los requisitos son confusos: se construye una versión preliminar para clarificarlos y obtener feedback temprano del usuario.",
+  "Cuando los requisitos están perfectamente definidos y son estables.",
+  "Cuando se quiere entregar todo el sistema al final sin versiones intermedias.",
+  "Cuando no se desea ninguna participación del usuario."],
+ correct:0,
+ explain:"El prototipado es evolutivo y conviene cuando los requisitos son confusos: se hace un prototipo (versión preliminar) que el usuario «siente» y comenta, clarificando requisitos y obteniendo feedback temprano."},
+
+{eje:"I",topic:"Modelo en V",emoji:"✅",dia:"vmodel",
+ q:"¿Qué aporta el modelo en V frente a la cascada?",
+ opts:[
+  "Asocia cada fase de desarrollo con su fase de prueba (requisitos↔aceptación, diseño↔integración, código↔unitarias), enfatizando la verificación y validación.",
+  "Elimina por completo las pruebas para acelerar la entrega.",
+  "Permite cambiar los requisitos en cualquier momento sin costo.",
+  "Reemplaza el diseño por prototipos descartables."],
+ correct:0,
+ explain:"El modelo en V mantiene la secuencia de la cascada pero asocia cada fase de desarrollo con su nivel de prueba: requisitos↔aceptación, diseño del sistema↔integración, codificación↔unitarias, reforzando la verificación y validación (V&V)."},
+
+{eje:"I",topic:"Proceso Unificado (RUP)",emoji:"🔷",
+ q:"¿Cuáles son las 4 fases del Proceso Unificado (RUP)?",
+ opts:[
+  "Inicio, Elaboración, Construcción y Transición.",
+  "Comunicación, Planeación, Modelado y Despliegue.",
+  "Análisis, Diseño, Codificación y Pruebas.",
+  "Planning, Daily, Review y Retrospective."],
+ correct:0,
+ explain:"El Proceso Unificado (RUP) es iterativo e incremental y se organiza en cuatro fases: Inicio, Elaboración, Construcción y Transición."},
+
+{eje:"I",topic:"Predictivos vs Adaptativos",emoji:"🧭",
+ ctx:"Una startup tiene requisitos que cambian seguido y un cliente muy involucrado que quiere ver avances constantemente.",
+ q:"¿Qué tipo de modelo de proceso conviene y por qué?",
+ opts:[
+  "Un enfoque adaptativo/ágil (ej. Scrum): entregas iterativas, incorpora el cambio con bajo costo y aprovecha la participación del cliente.",
+  "Un modelo predictivo como la cascada, porque exige requisitos estables desde el inicio.",
+  "El modelo en V, porque el cliente recién valida al final.",
+  "Ningún modelo: conviene programar sin proceso."],
+ correct:0,
+ explain:"Los modelos predictivos (cascada) planifican todo de entrada y sirven con requisitos estables. Los adaptativos/ágiles (Scrum) entregan en iteraciones cortas y abrazan el cambio: ideales para una startup con requisitos volátiles y cliente involucrado."},
+
+{eje:"I",topic:"Modelado de procesos (BPMN)",emoji:"🔀",dia:"bpmn",
+ q:"Respecto de BPMN, ¿qué organización lo mantiene y qué hace una compuerta paralela (AND)?",
+ opts:[
+  "Lo mantiene la OMG; una compuerta paralela (AND) activa todos los caminos al mismo tiempo.",
+  "Lo mantiene la IEEE; la compuerta paralela elige un solo camino.",
+  "Lo mantiene Microsoft; la compuerta paralela detiene el proceso.",
+  "Lo mantiene la ISO; la compuerta paralela es lo mismo que una exclusiva."],
+ correct:0,
+ explain:"BPMN (Business Process Model and Notation) lo mantiene la OMG. Una compuerta paralela (AND) activa todos los caminos simultáneamente; la exclusiva (XOR), en cambio, toma uno solo según la condición."},
+
+/* ==================== EJE II ==================== */
+{eje:"II",topic:"Ingeniería de Requerimientos",emoji:"📥",
+ q:"¿Qué es la Ingeniería de Requerimientos?",
+ opts:[
+  "El proceso de descubrir, analizar, documentar, validar y gestionar los requerimientos del sistema.",
+  "La etapa de escribir el código fuente del sistema.",
+  "El proceso de comprar el hardware del proyecto.",
+  "La instalación del sistema en producción."],
+ correct:0,
+ explain:"La Ingeniería de Requerimientos abarca descubrir (elicitar), analizar, documentar, validar y gestionar lo que el sistema debe hacer. Es la base de todo el desarrollo posterior."},
+
+{eje:"II",topic:"Concepto y tipos de requerimiento",emoji:"📝",
+ q:"¿Qué es un requerimiento y qué tipos hay?",
+ opts:[
+  "La descripción de un servicio que debe ofrecer el sistema o de una restricción que debe cumplir; tipos: funcionales, no funcionales y de dominio (también de usuario y de sistema).",
+  "Un error encontrado durante las pruebas del sistema.",
+  "El nombre del lenguaje de programación elegido.",
+  "El cronograma de entregas del proyecto."],
+ correct:0,
+ explain:"Un requerimiento describe un servicio que el sistema debe ofrecer o una restricción que debe cumplir. Se clasifican en funcionales (qué hace), no funcionales (calidad/restricciones) y de dominio; y por nivel, en de usuario y de sistema."},
+
+{eje:"II",topic:"Requerimiento funcional",emoji:"🔘",
+ q:"¿Qué es un requerimiento FUNCIONAL?",
+ opts:[
+  "Describe QUÉ hace el sistema: una función o servicio concreto (p. ej. «emitir factura»).",
+  "Una restricción de calidad como el rendimiento o la seguridad.",
+  "Una característica del hardware sobre el que corre.",
+  "El presupuesto del proyecto."],
+ correct:0,
+ explain:"El requerimiento funcional describe QUÉ debe hacer el sistema: una función o servicio concreto, como «registrar un alumno» o «emitir una factura»."},
+
+{eje:"II",topic:"Requerimiento no funcional",emoji:"🛡️",
+ q:"¿Qué es un requerimiento NO FUNCIONAL?",
+ opts:[
+  "Una restricción o atributo de calidad: CÓMO debe comportarse el sistema (rendimiento, seguridad, usabilidad, disponibilidad).",
+  "Una función concreta como «registrar una venta».",
+  "Un caso de uso descrito paso a paso.",
+  "Un dato que se guarda en la base de datos."],
+ correct:0,
+ explain:"El requerimiento no funcional es una restricción o atributo de calidad sobre CÓMO debe comportarse el sistema: rendimiento («responder en menos de 2 s»), seguridad, usabilidad, disponibilidad («99,9%»), etc."},
+
+{eje:"II",topic:"Funcional vs No funcional",emoji:"⚖️",
+ ctx:"En un sistema de biblioteca tenés estos requisitos: a) registrar un préstamo · b) responder en menos de 3 s · c) interfaz accesible para personas con baja visión · d) generar reporte de préstamos vencidos.",
+ q:"¿Cómo se clasifican?",
+ opts:[
+  "a) y d) son funcionales (qué hace); b) es no funcional de rendimiento y c) es no funcional de usabilidad/accesibilidad.",
+  "Los cuatro son funcionales.",
+  "Los cuatro son no funcionales.",
+  "a) y b) son no funcionales; c) y d) son funcionales."],
+ correct:0,
+ explain:"Regla: si describe QUÉ hace el sistema → funcional (registrar préstamo, generar reporte). Si describe CÓMO debe ser o una restricción de calidad → no funcional (responder en menos de 3 s = rendimiento; accesible para baja visión = usabilidad)."},
+
+{eje:"II",topic:"Clasificación de requisitos no funcionales",emoji:"🗂️",
+ q:"¿Cómo se clasifican los requerimientos NO funcionales?",
+ opts:[
+  "De producto (usabilidad, eficiencia, fiabilidad, seguridad, portabilidad), organizacionales (estándares, proceso) y externos (legales, éticos, regulatorios).",
+  "Funcionales, de dominio y de usuario.",
+  "Unitarios, de integración y de sistema.",
+  "Predictivos, adaptativos y ágiles."],
+ correct:0,
+ explain:"Los no funcionales se agrupan en: de producto (usabilidad, eficiencia, fiabilidad, seguridad, portabilidad), organizacionales (estándares y procesos de la empresa) y externos (legales, éticos y regulatorios)."},
+
+{eje:"II",topic:"Niveles de requerimientos",emoji:"📶",
+ q:"¿Cuáles son los niveles de requerimientos?",
+ opts:[
+  "De negocio (objetivo de la organización), de usuario (lenguaje natural) y de sistema/funcionales (detallados y técnicos).",
+  "Bajo, medio y alto según su prioridad.",
+  "Funcional, no funcional y de dominio.",
+  "Inicial, elaborado y final."],
+ correct:0,
+ explain:"Por nivel de abstracción: de negocio (el objetivo de la organización), de usuario (en lenguaje natural, para el cliente) y de sistema (detallados y técnicos, para los desarrolladores)."},
+
+{eje:"II",topic:"Requerimiento de usuario vs de sistema",emoji:"👤",
+ q:"¿En qué se diferencian un requerimiento de usuario y uno de sistema?",
+ opts:[
+  "El de usuario está en lenguaje natural y apunta al cliente; el de sistema es técnico y detallado, dirigido a los desarrolladores.",
+  "El de usuario es técnico y el de sistema en lenguaje natural.",
+  "Son lo mismo con distinto nombre.",
+  "El de usuario es no funcional y el de sistema funcional."],
+ correct:0,
+ explain:"El requerimiento de usuario se expresa en lenguaje natural y está pensado para el cliente/usuario; el de sistema es técnico y detallado, y su audiencia son los desarrolladores."},
+
+{eje:"II",topic:"Etapas del proceso de requerimientos",emoji:"🔄",dia:"reqproc",
+ q:"¿Cuáles son las etapas del proceso de requerimientos?",
+ opts:[
+  "Obtención/descubrimiento (elicitación), análisis y negociación, especificación/documentación y validación.",
+  "Comunicación, planeación, modelado y despliegue.",
+  "Unitarias, integración, sistema y aceptación.",
+  "Inicio, elaboración, construcción y transición."],
+ correct:0,
+ explain:"El proceso de requerimientos es un ciclo: obtención/elicitación → análisis y negociación → especificación (ERS) → validación; y se repite hasta que el cliente aprueba la especificación."},
+
+{eje:"II",topic:"Obtención / Elicitación",emoji:"🔍",
+ q:"¿En qué consiste la etapa de obtención (elicitación) de requerimientos?",
+ opts:[
+  "En descubrir, junto a los stakeholders, qué necesita el sistema mediante técnicas como entrevistas, escenarios y observación.",
+  "En verificar que el código no tenga errores de sintaxis.",
+  "En desplegar el sistema en producción.",
+  "En firmar el contrato económico con el cliente."],
+ correct:0,
+ explain:"La obtención o elicitación es descubrir, junto a los interesados, qué debe hacer el sistema, usando entrevistas, escenarios y casos de uso, observación/etnografía, cuestionarios y prototipos."},
+
+{eje:"II",topic:"Verificación vs Validación",emoji:"✔️",
+ q:"¿Cuál es la diferencia entre verificación y validación?",
+ opts:[
+  "Verificación: ¿lo construimos bien, según la especificación? Validación: ¿construimos el producto correcto, el que el cliente necesita?",
+  "Son exactamente lo mismo.",
+  "La verificación la hace el cliente y la validación la computadora.",
+  "La validación se hace antes de relevar y la verificación después de programar."],
+ correct:0,
+ explain:"Verificación = «¿lo construimos BIEN?» (contra la especificación). Validación = «¿construimos el producto CORRECTO?» (contra las necesidades reales del cliente)."},
+
+{eje:"II",topic:"Problemas de la obtención",emoji:"⚠️",
+ q:"¿Cuáles son los 3 problemas típicos de la obtención de requisitos?",
+ opts:[
+  "De alcance (límites mal definidos), de comprensión (el cliente no sabe expresar qué quiere) y de volatilidad (los requisitos cambian).",
+  "De hardware, de software y de red.",
+  "De costo, de tiempo y de calidad.",
+  "De análisis, de diseño y de codificación."],
+ correct:0,
+ explain:"Los tres problemas clásicos son: de alcance (no se sabe bien hasta dónde llega el sistema), de comprensión (el cliente no logra expresar qué necesita) y de volatilidad (los requisitos cambian con el tiempo)."},
+
+{eje:"II",topic:"Técnicas de elicitación",emoji:"🎤",
+ q:"¿Cuáles de estas son técnicas de obtención (elicitación) de requerimientos?",
+ opts:[
+  "Entrevistas, talleres/JAD, casos de uso/escenarios, observación, cuestionarios, prototipos y estudio de documentos.",
+  "Pruebas unitarias, de integración y de sistema.",
+  "Cascada, incremental y espiral.",
+  "Herencia, encapsulamiento y polimorfismo."],
+ correct:0,
+ explain:"Entre las técnicas de elicitación están: entrevistas, talleres/JAD, casos de uso y escenarios, observación/etnografía, cuestionarios, prototipos, brainstorming y estudio de documentos existentes."},
+
+{eje:"II",topic:"Validación de requisitos",emoji:"🧐",
+ q:"¿Cómo se valida un conjunto de requisitos y qué se chequea?",
+ opts:[
+  "Con revisiones/inspecciones, prototipos y generación de casos de prueba; chequeando validez, consistencia, completitud, realismo y verificabilidad.",
+  "Compilando el código y corriéndolo una sola vez.",
+  "Preguntándole al programador si le parecen bien.",
+  "Comprando el hardware adecuado."],
+ correct:0,
+ explain:"La validación usa revisiones/inspecciones, prototipos y generación de casos de prueba, verificando que los requisitos sean válidos, consistentes, completos, realistas y verificables."},
+
+{eje:"II",topic:"Requisito verificable",emoji:"📐",
+ q:"¿Por qué un requisito debe ser verificable?",
+ opts:[
+  "Porque si no se puede probar objetivamente que se cumple, queda ambiguo y no se sabe si el sistema lo satisface.",
+  "Porque así se escribe más rápido.",
+  "Porque lo exige el lenguaje de programación.",
+  "Porque reduce el costo del hardware."],
+ correct:0,
+ explain:"Un requisito verificable permite comprobar objetivamente si el sistema lo cumple. Si no es verificable (p. ej. «el sistema debe ser rápido»), queda ambiguo y no se puede saber si fue satisfecho."},
+
+{eje:"II",topic:"ERS / IEEE 830",emoji:"📄",
+ q:"¿Qué secciones tiene una Especificación de Requerimientos de Software (SRS) según IEEE 830?",
+ opts:[
+  "Introducción, descripción general, requisitos específicos y apéndices.",
+  "Portada, índice, conclusiones y bibliografía.",
+  "Análisis, diseño, codificación y pruebas.",
+  "Inicio, elaboración, construcción y transición."],
+ correct:0,
+ explain:"La SRS/ERS según IEEE 830 se estructura en: Introducción, Descripción general, Requisitos específicos y Apéndices. Es el documento que registra de forma clara y completa los requerimientos."},
+
+{eje:"II",topic:"Línea base (baseline)",emoji:"📌",
+ q:"¿Qué es una línea base (baseline) de requisitos?",
+ opts:[
+  "Una versión formalmente aprobada de los requisitos; desde ahí todo cambio pasa por el proceso formal.",
+  "El primer borrador informal de los requisitos.",
+  "La lista de errores encontrados en pruebas.",
+  "El cronograma de tareas del proyecto."],
+ correct:0,
+ explain:"La línea base es una versión de los requisitos formalmente aprobada y congelada. A partir de ella, cualquier modificación debe pasar por el proceso formal de gestión de cambios."},
+
+{eje:"II",topic:"Gestión de cambios",emoji:"🔧",
+ q:"¿Qué pasos tiene la gestión de cambios de requerimientos?",
+ opts:[
+  "Solicitud → análisis de impacto → decisión (CCB) → implementación y actualización de la línea base.",
+  "Codificar → compilar → ejecutar → entregar.",
+  "Obtener → analizar → especificar → validar.",
+  "Inicio → elaboración → construcción → transición."],
+ correct:0,
+ explain:"La gestión de cambios sigue: solicitud del cambio → análisis de impacto → decisión (a cargo del CCB, comité de control de cambios) → implementación y actualización de la línea base."},
+
+{eje:"II",topic:"Trazabilidad",emoji:"🧵",
+ q:"¿Qué es la trazabilidad de requerimientos y para qué sirve?",
+ opts:[
+  "Poder seguir un requerimiento desde su origen hasta su diseño, código y pruebas (ida y vuelta); sirve para medir el impacto de un cambio y asegurar que todo se implementó y probó.",
+  "Borrar los requerimientos que ya no se usan.",
+  "Traducir los requerimientos a otro idioma.",
+  "Ordenar los requerimientos alfabéticamente."],
+ correct:0,
+ explain:"La trazabilidad permite seguir un requerimiento hacia adelante (diseño, código, pruebas) y hacia atrás (su origen). Sirve para medir el impacto de un cambio y asegurar que todo lo pedido se implementó y se probó."},
+
+/* ==================== EJE III ==================== */
+{eje:"III",topic:"Estructurado vs Orientado a Objetos",emoji:"🔀",dia:"estructvsoo",
+ q:"¿Cuál es la diferencia principal entre el paradigma estructurado y el orientado a objetos?",
+ opts:[
+  "El estructurado ve el sistema como funciones/procesos que actúan sobre datos separados; el OO lo ve como objetos que encapsulan juntos datos (atributos) y comportamiento (métodos).",
+  "El estructurado usa objetos y el OO usa funciones.",
+  "El estructurado es ágil y el OO es siempre cascada.",
+  "No hay ninguna diferencia entre ambos."],
+ correct:0,
+ explain:"Estructurado: el sistema son funciones/procesos que operan sobre datos separados (herramientas: DFD, DER). OO: el sistema son objetos que encapsulan datos y comportamiento juntos (herramienta: UML)."},
+
+{eje:"III",topic:"Programación estructurada",emoji:"📐",
+ q:"¿Qué tres estructuras de control usa la programación estructurada?",
+ opts:[
+  "Secuencia, selección (if/case) e iteración (while/for); se evita el goto.",
+  "Herencia, encapsulamiento y polimorfismo.",
+  "Entrada, proceso y salida.",
+  "Clase, objeto y método."],
+ correct:0,
+ explain:"La programación estructurada se basa en tres estructuras de control: secuencia, selección (if/case) e iteración (while/for), evitando el uso del goto que vuelve el código difícil de seguir."},
+
+{eje:"III",topic:"Cohesión y acoplamiento",emoji:"🔗",
+ q:"En el diseño modular, ¿qué se busca respecto de cohesión y acoplamiento?",
+ opts:[
+  "Alta cohesión (cada módulo con una responsabilidad clara) y bajo acoplamiento (poca dependencia entre módulos).",
+  "Baja cohesión y alto acoplamiento.",
+  "Alta cohesión y alto acoplamiento.",
+  "Que ambos sean siempre máximos."],
+ correct:0,
+ explain:"El buen diseño busca alta cohesión (cada módulo hace una cosa bien definida) y bajo acoplamiento (los módulos dependen poco entre sí), lo que facilita el mantenimiento y la reutilización."},
+
+{eje:"III",topic:"DFD: definición y elementos",emoji:"📊",dia:"dfd",
+ q:"¿Qué es un DFD y cuáles son sus elementos?",
+ opts:[
+  "Diagrama de Flujo de Datos: muestra cómo fluyen y se transforman los datos; elementos: procesos, flujos de datos, almacenes y entidades externas.",
+  "Un diagrama de clases con atributos y métodos.",
+  "Un diagrama de casos de uso con actores y óvalos.",
+  "Un cronograma de tareas con fechas."],
+ correct:0,
+ explain:"El DFD (Diagrama de Flujo de Datos) muestra cómo los datos fluyen y se transforman dentro del sistema. Sus cuatro elementos son: procesos, flujos de datos, almacenes (data stores) y entidades externas."},
+
+{eje:"III",topic:"DFD: identificar elementos",emoji:"📈",
+ ctx:"En un sistema de inscripción a materias: el Alumno y el Departamento Académico están fuera del sistema; «Validar inscripción» y «Registrar inscripción» son acciones internas; «Materias» e «Inscripciones» guardan datos; y «solicitud de inscripción» viaja del Alumno al sistema.",
+ q:"¿Cómo se clasifican esos elementos en el DFD?",
+ opts:[
+  "Alumno y Departamento = entidades externas; Validar/Registrar = procesos; Materias e Inscripciones = almacenes; solicitud de inscripción = flujo de datos.",
+  "Todos son procesos.",
+  "Alumno y Departamento = almacenes; Materias e Inscripciones = entidades externas.",
+  "Validar y Registrar = flujos de datos; la solicitud = proceso."],
+ correct:0,
+ explain:"Entidades externas (fuera del sistema): Alumno, Departamento Académico. Procesos (transforman datos): Validar y Registrar inscripción. Almacenes (datos en reposo): Materias, Inscripciones. Flujo de datos (dato que viaja): la solicitud de inscripción."},
+
+{eje:"III",topic:"Diagrama de contexto",emoji:"🎯",dia:"contexto",
+ q:"¿Qué es el diagrama de contexto en el análisis estructurado?",
+ opts:[
+  "El DFD de nivel 0: todo el sistema como un único proceso, con sus entidades externas y los flujos principales.",
+  "El DFD de nivel 1 explotado en subprocesos.",
+  "El diagrama de clases del sistema.",
+  "El diagrama entidad-relación con cardinalidades."],
+ correct:0,
+ explain:"El diagrama de contexto es el DFD de nivel 0: representa todo el sistema como una única burbuja/proceso, rodeada por las entidades externas y los flujos principales. Define la frontera del sistema."},
+
+{eje:"III",topic:"Errores en un DFD",emoji:"🕳️",
+ q:"En un DFD, ¿qué son un «agujero negro» y un «proceso milagro»?",
+ opts:[
+  "Errores: un agujero negro es un proceso solo con entradas y sin salidas; un proceso milagro tiene solo salidas sin entradas.",
+  "Dos tipos válidos de almacén de datos.",
+  "Nombres de entidades externas especiales.",
+  "Dos clases de flujo de datos permitidos."],
+ correct:0,
+ explain:"Son errores típicos al construir un DFD: el «agujero negro» recibe datos pero no produce ninguna salida; el «proceso milagro» genera salidas sin haber recibido entradas. Ambos indican un modelado incorrecto."},
+
+{eje:"III",topic:"DER y cardinalidad",emoji:"🗃️",dia:"der",
+ q:"¿Qué modela el DER y qué indica la cardinalidad?",
+ opts:[
+  "Modela entidades, atributos y relaciones; la cardinalidad indica cuántas instancias se relacionan (1:1, 1:N, N:M).",
+  "Modela procesos y flujos de datos; la cardinalidad mide la velocidad.",
+  "Modela clases y métodos; la cardinalidad cuenta los métodos.",
+  "Modela actores y casos de uso; la cardinalidad cuenta actores."],
+ correct:0,
+ explain:"El DER (Diagrama Entidad-Relación) modela las entidades, sus atributos y las relaciones entre ellas. La cardinalidad indica cuántas instancias de una entidad se relacionan con la otra: 1:1, 1:N o N:M."},
+
+{eje:"III",topic:"POO: Abstracción",emoji:"🎭",
+ q:"En la POO, ¿qué es la abstracción?",
+ opts:[
+  "Quedarse con las características esenciales de un objeto para el problema, ignorando los detalles irrelevantes.",
+  "Ocultar los datos internos y exponer solo operaciones.",
+  "Que una clase hija herede de una clase padre.",
+  "Que un mismo método se comporte distinto según el objeto."],
+ correct:0,
+ explain:"La abstracción es uno de los 4 pilares de la POO: consiste en modelar quedándose con las características esenciales de un objeto relevantes para el problema, dejando de lado los detalles que no importan."},
+
+{eje:"III",topic:"POO: Encapsulamiento",emoji:"📦",
+ q:"En la POO, ¿qué es el encapsulamiento?",
+ opts:[
+  "Ocultar los datos internos del objeto y exponer solo sus operaciones.",
+  "Reutilizar atributos y métodos de una clase padre.",
+  "Que un mismo mensaje actúe distinto según el objeto.",
+  "Quedarse solo con lo esencial del objeto."],
+ correct:0,
+ explain:"El encapsulamiento oculta el estado interno del objeto (sus datos) y solo expone sus operaciones/métodos públicos. Protege la integridad de los datos y reduce el acoplamiento."},
+
+{eje:"III",topic:"POO: Herencia",emoji:"🧬",
+ q:"En la POO, ¿qué es la herencia?",
+ opts:[
+  "Que una clase hija reutilice y extienda los atributos y métodos de una clase padre.",
+  "Ocultar los datos internos del objeto.",
+  "Quedarse con lo esencial e ignorar lo irrelevante.",
+  "Que un mismo método se comporte distinto según el objeto."],
+ correct:0,
+ explain:"La herencia permite que una clase hija reutilice y extienda los atributos y métodos de una clase padre, favoreciendo la reutilización y la organización jerárquica de las clases."},
+
+{eje:"III",topic:"POO: Polimorfismo",emoji:"🦎",
+ q:"En la POO, ¿qué es el polimorfismo?",
+ opts:[
+  "Que un mismo mensaje/método se comporte distinto según el objeto que lo recibe.",
+  "Que una clase herede de otra.",
+  "Ocultar los datos internos del objeto.",
+  "Modelar quedándose solo con lo esencial."],
+ correct:0,
+ explain:"El polimorfismo permite que un mismo mensaje o método produzca comportamientos distintos según el objeto que lo recibe (p. ej. el método dibujar() actúa distinto en un Círculo y en un Cuadrado)."},
+
+{eje:"III",topic:"Clase vs Objeto",emoji:"🏷️",
+ q:"¿Cuál es la diferencia entre clase y objeto?",
+ opts:[
+  "La clase es el molde/plantilla; el objeto es una instancia concreta creada a partir de ella.",
+  "El objeto es el molde y la clase la instancia concreta.",
+  "Son sinónimos exactos.",
+  "La clase es un proceso del DFD y el objeto una entidad externa."],
+ correct:0,
+ explain:"La clase es la plantilla que define atributos y métodos comunes; el objeto es una instancia concreta de esa clase, con valores propios. Si «Cliente» es la clase, «Fabricio» es un objeto."},
+
+{eje:"III",topic:"Agregación vs Composición",emoji:"🧷",
+ ctx:"Tenés que modelar dos relaciones: (1) un Equipo y sus Jugadores (si el equipo desaparece, los jugadores siguen existiendo) y (2) una Casa y sus Habitaciones (si se demuele la casa, las habitaciones dejan de existir).",
+ q:"¿Qué tipo de relación es cada una?",
+ opts:[
+  "(1) Agregación (todo-parte débil: la parte sobrevive sin el todo); (2) Composición (todo-parte fuerte: la parte muere con el todo).",
+  "(1) Composición y (2) Agregación.",
+  "Ambas son herencia.",
+  "Ambas son asociación simple sin diferencia."],
+ correct:0,
+ explain:"Agregación = todo-parte débil: la parte sobrevive sin el todo (Equipo–Jugador). Composición = todo-parte fuerte: la parte no existe sin el todo (Casa–Habitación)."},
+
+{eje:"III",topic:"UML: qué es",emoji:"🎨",
+ q:"¿Qué es UML y para qué sirve?",
+ opts:[
+  "Un lenguaje gráfico estándar para modelar sistemas orientados a objetos; es notación, no metodología.",
+  "Un lenguaje de programación orientado a objetos.",
+  "Una metodología ágil para gestionar proyectos.",
+  "Una base de datos relacional."],
+ correct:0,
+ explain:"UML (Unified Modeling Language) es el lenguaje gráfico estándar para modelar sistemas OO. Es notación (una forma de dibujar/representar), no una metodología; sus diagramas incluyen clases, casos de uso, secuencia, actividad y estados."},
+
+{eje:"III",topic:"UML 2: los 14 diagramas",emoji:"📐",dia:"uml",
+ q:"¿Cuántos diagramas tiene UML 2 y cómo se agrupan?",
+ opts:[
+  "14: 7 estructurales (clases, objetos, componentes, despliegue, paquetes, estructura compuesta, perfiles) y 7 de comportamiento (casos de uso, actividad, estados, secuencia, comunicación, tiempos, interacción).",
+  "4: cascada, incremental, espiral y ágil.",
+  "3: DFD, DER y diccionario de datos.",
+  "7: solo los de comportamiento."],
+ correct:0,
+ explain:"UML 2 define 14 diagramas: 7 estructurales (clases, objetos, componentes, despliegue, paquetes, estructura compuesta y perfiles) y 7 de comportamiento (casos de uso, actividad, estados, secuencia, comunicación, tiempos e interacción)."},
+
+{eje:"III",topic:"Diagrama de clases",emoji:"🟦",dia:"clases",
+ ctx:"Tenés que modelar: «un Cliente realiza Pedidos; cada Pedido incluye varios Productos». Identificás Cliente (nombre, email, hacerPedido()), Pedido (fecha, total, calcularTotal()) y Producto (nombre, precio), con un Cliente que tiene muchos Pedidos.",
+ q:"¿Qué diagrama UML estás construyendo y qué muestra?",
+ opts:[
+  "Un diagrama de clases: muestra clases con atributos y métodos, y sus relaciones con multiplicidad (Cliente 1 — * Pedido).",
+  "Un diagrama de secuencia con líneas de vida.",
+  "Un diagrama de casos de uso con actores.",
+  "Un DFD con procesos y almacenes."],
+ correct:0,
+ explain:"El diagrama de clases muestra las clases (con atributos y métodos) y sus relaciones con multiplicidad: Cliente «1 — *» Pedido (un cliente, muchos pedidos) y Pedido «* — *» Producto (muchos a muchos)."},
+
+{eje:"III",topic:"Diagrama de secuencia",emoji:"⏩",dia:"secuencia",
+ q:"¿Qué representa un diagrama de secuencia?",
+ opts:[
+  "El orden temporal en que los objetos se envían mensajes para realizar una funcionalidad.",
+  "Las clases del sistema con sus atributos y métodos.",
+  "Los actores y los casos de uso del sistema.",
+  "El flujo de los datos entre procesos y almacenes."],
+ correct:0,
+ explain:"El diagrama de secuencia (de comportamiento) muestra el orden temporal en que los objetos intercambian mensajes a lo largo de sus líneas de vida para llevar a cabo una funcionalidad."},
+
+{eje:"III",topic:"Casos de Uso: definición",emoji:"🎭",
+ q:"¿Qué es un caso de uso y quién los introdujo?",
+ opts:[
+  "Describe cómo un actor interactúa con el sistema para lograr un objetivo con valor; capta requisitos funcionales desde la perspectiva del usuario. Los introdujo Ivar Jacobson (1992).",
+  "Es un diagrama de la base de datos; lo creó Codd.",
+  "Es el código fuente del sistema; lo creó Turing.",
+  "Es una prueba de integración; la creó Royce."],
+ correct:0,
+ explain:"Un caso de uso describe cómo los actores interactúan con el sistema para lograr un objetivo con valor, capturando requisitos funcionales en lenguaje natural. Fueron introducidos por Ivar Jacobson en 1992."},
+
+{eje:"III",topic:"Casos de Uso: el actor",emoji:"🧍",
+ q:"En casos de uso, ¿qué es un actor y qué tipos hay?",
+ opts:[
+  "Un rol (no una persona concreta) que interactúa con el sistema desde fuera de su límite; primario (inicia el caso para su objetivo) y secundario/de apoyo (el sistema lo necesita; puede ser otro sistema).",
+  "Un proceso interno que transforma datos.",
+  "Un almacén donde se guardan datos en reposo.",
+  "El código que implementa la funcionalidad."],
+ correct:0,
+ explain:"El actor es un rol (no una persona específica) que interactúa con el sistema y siempre va fuera de su límite. Primario: inicia el caso para cumplir su objetivo (ej. Cliente). Secundario/de apoyo: el sistema lo necesita para completar el caso (ej. Banco)."},
+
+{eje:"III",topic:"Include vs Extend",emoji:"🔗",dia:"usecase",
+ q:"¿Cuál es la diferencia entre las relaciones «include» y «extend» en casos de uso?",
+ opts:[
+  "Include: el caso incluido SIEMPRE se ejecuta (obligatorio y reutilizable). Extend: se ejecuta SOLO bajo una condición (opcional), en un punto de extensión.",
+  "Include es opcional y extend es obligatorio.",
+  "Son sinónimos, dan lo mismo.",
+  "Include vincula actores y extend vincula almacenes."],
+ correct:0,
+ explain:"Include = el caso incluido siempre se ejecuta como parte del base (comportamiento común, reutilizable): «Retirar dinero» include «Autenticar usuario». Extend = se agrega solo si se cumple una condición (opcional): «Imprimir comprobante» extend «Retirar dinero»."},
+
+{eje:"III",topic:"Casos de Uso: generalización",emoji:"🧬",
+ q:"En casos de uso, ¿qué expresa la relación de generalización?",
+ opts:[
+  "Que un actor o un caso de uso hereda de otro (ej. «Pagar con tarjeta» y «Pagar en efectivo» generalizan a «Pagar»).",
+  "Que un caso siempre incluye a otro de forma obligatoria.",
+  "Que un caso se agrega a otro solo bajo condición.",
+  "Que un actor está fuera del límite del sistema."],
+ correct:0,
+ explain:"La generalización indica que un actor o caso de uso hereda de otro más general: «Pagar con tarjeta» y «Pagar en efectivo» son especializaciones de «Pagar», compartiendo su comportamiento base."},
+
+{eje:"III",topic:"Casos de Uso: escenarios",emoji:"🎬",
+ q:"¿Qué escenarios (flujos) componen un caso de uso?",
+ opts:[
+  "Flujo principal/básico (camino feliz), flujos alternativos (variantes válidas) y flujos de excepción (cuando algo falla).",
+  "Flujo de entrada, flujo de proceso y flujo de salida.",
+  "Flujo unitario, de integración y de aceptación.",
+  "Flujo de datos, de control y temporal."],
+ correct:0,
+ explain:"Un caso de uso se compone de: flujo principal o básico (el «camino feliz», cuando todo sale bien), flujos alternativos (variantes válidas que también cumplen el objetivo) y flujos de excepción (qué pasa cuando algo falla, p. ej. PIN incorrecto)."},
+
+{eje:"III",topic:"Casos de Uso: especificación textual",emoji:"📋",
+ q:"¿Qué lleva la especificación textual de un caso de uso?",
+ opts:[
+  "Nombre, actores, objetivo, precondiciones, postcondiciones, flujo principal, flujos alternativos y de excepción, frecuencia y requisitos no funcionales.",
+  "Solo el dibujo con los óvalos y los actores.",
+  "El código fuente y la base de datos.",
+  "El presupuesto y el cronograma del proyecto."],
+ correct:0,
+ explain:"El mayor valor del caso de uso está en su texto. La plantilla incluye: nombre, actores, objetivo, precondiciones, postcondiciones, flujo principal (pasos numerados), flujos alternativos y de excepción, frecuencia y requisitos no funcionales asociados."},
+
+{eje:"III",topic:"Casos de Uso: granularidad",emoji:"🔬",
+ q:"¿Cuál es el nivel de granularidad correcto de un caso de uso?",
+ opts:[
+  "Un objetivo completo del usuario (ej. «Retirar dinero»), no un paso suelto («Ingresar PIN») ni algo demasiado amplio («Operar el cajero»).",
+  "Siempre el paso más pequeño posible, como «hacer clic en un botón».",
+  "Todo el sistema en un único caso de uso gigante.",
+  "Una clase con sus atributos y métodos."],
+ correct:0,
+ explain:"Un buen caso de uso representa un objetivo completo del usuario (Retirar dinero). No debe ser un paso suelto (Ingresar PIN, demasiado fino) ni algo excesivamente amplio (Operar el cajero, demasiado grueso)."},
+
+{eje:"III",topic:"Casos de Uso: diagrama vs especificación",emoji:"🗺️",
+ q:"¿Cómo se complementan el diagrama de casos de uso y la especificación textual?",
+ opts:[
+  "El diagrama da la vista general (qué actores, qué casos y cómo se relacionan); la especificación textual da el detalle (los pasos). Se usan juntos.",
+  "Solo se usa el diagrama; el texto es innecesario.",
+  "Solo se usa el texto; el diagrama es decorativo.",
+  "Son herramientas de paradigmas distintos que no se combinan."],
+ correct:0,
+ explain:"El diagrama brinda la vista general (actores, casos y relaciones include/extend/generalización); la especificación textual aporta el detalle de los pasos de cada caso. Se usan en conjunto."},
+
+{eje:"III",topic:"Casos de Uso: ejemplo ATM",emoji:"🏧",dia:"usecase",
+ ctx:"Modelás un cajero automático (ATM). Identificás como actores al Cliente (principal) y al Banco/sistema central (secundario), y los casos de uso «Retirar dinero», «Consultar saldo» y «Cambiar PIN». Notás que «Autenticar usuario» ocurre siempre, en los tres casos.",
+ q:"¿Cómo modelás «Autenticar usuario» y por qué?",
+ opts:[
+  "Con una relación «include», porque se ejecuta siempre como parte de cada caso de uso.",
+  "Con una relación «extend», porque es opcional.",
+  "Como un actor secundario fuera del sistema.",
+  "Como un almacén de datos del sistema."],
+ correct:0,
+ explain:"«Autenticar usuario» se modela con include porque es un comportamiento común y obligatorio que se ejecuta siempre en «Retirar dinero», «Consultar saldo» y «Cambiar PIN». El include factoriza ese comportamiento reutilizable."},
+
+{eje:"III",topic:"Casos de Uso vs Historias de Usuario",emoji:"🆚",
+ q:"¿En qué se diferencian un caso de uso y una historia de usuario?",
+ opts:[
+  "El caso de uso es detallado y formal (flujos, plantilla, diagrama), del enfoque tradicional/OO; la historia de usuario es corta e informal («Como… quiero… para…»), del enfoque ágil y se completa con conversación.",
+  "La historia de usuario es más formal y extensa que el caso de uso.",
+  "El caso de uso es ágil y la historia de usuario es estructurada.",
+  "Son exactamente lo mismo."],
+ correct:0,
+ explain:"Caso de uso: detallado y formal (plantilla + diagrama, con flujos y escenarios), del enfoque tradicional/OO. Historia de usuario: corta e informal («Como… quiero… para…»), del enfoque ágil; el detalle surge en la conversación posterior."},
+
+/* ==================== EJE IV ==================== */
+{eje:"IV",topic:"Manifiesto Ágil: valor 1",emoji:"🤝",
+ q:"El primer valor del Manifiesto Ágil prioriza…",
+ opts:[
+  "Individuos e interacciones, por sobre procesos y herramientas.",
+  "Procesos y herramientas, por sobre los individuos.",
+  "La documentación extensiva, por sobre las personas.",
+  "El contrato, por sobre la colaboración."],
+ correct:0,
+ explain:"El primer valor del Manifiesto: «Individuos e interacciones SOBRE procesos y herramientas». Las personas y su comunicación son lo que resuelve los problemas."},
+
+{eje:"IV",topic:"Manifiesto Ágil: valor 2",emoji:"💻",
+ q:"El segundo valor del Manifiesto Ágil prioriza…",
+ opts:[
+  "Software funcionando, por sobre documentación extensiva.",
+  "Documentación extensiva, por sobre el software funcionando.",
+  "Seguir un plan, por sobre responder al cambio.",
+  "Procesos, por sobre individuos."],
+ correct:0,
+ explain:"El segundo valor: «Software funcionando SOBRE documentación extensiva». La principal medida de progreso es el software que funciona y aporta valor."},
+
+{eje:"IV",topic:"Manifiesto Ágil: valor 3",emoji:"🗣️",
+ q:"El tercer valor del Manifiesto Ágil prioriza…",
+ opts:[
+  "La colaboración con el cliente, por sobre la negociación contractual.",
+  "La negociación contractual, por sobre la colaboración con el cliente.",
+  "Las herramientas, por sobre las interacciones.",
+  "El plan rígido, por sobre el cambio."],
+ correct:0,
+ explain:"El tercer valor: «Colaboración con el cliente SOBRE negociación contractual». El cliente es parte del equipo y colabora de forma continua."},
+
+{eje:"IV",topic:"Manifiesto Ágil: valor 4",emoji:"🔄",
+ q:"El cuarto valor del Manifiesto Ágil prioriza…",
+ opts:[
+  "Responder al cambio, por sobre seguir un plan.",
+  "Seguir un plan, por sobre responder al cambio.",
+  "La documentación, por sobre el software funcionando.",
+  "Los procesos, por sobre los individuos."],
+ correct:0,
+ explain:"El cuarto valor: «Responder al cambio SOBRE seguir un plan». Como los requisitos evolucionan, adaptarse aporta más valor que aferrarse a un plan inicial."},
+
+{eje:"IV",topic:"Origen del Manifiesto Ágil",emoji:"🏔️",
+ q:"¿Dónde y cuándo se firmó el Manifiesto Ágil, y por cuántas personas?",
+ opts:[
+  "En Snowbird, Utah, en 2001, por 17 referentes del desarrollo de software.",
+  "En Silicon Valley, en 1991, por 4 programadores.",
+  "En la conferencia de la NATO, en 1968, por 10 ingenieros.",
+  "En Buenos Aires, en 2010, por 50 desarrolladores."],
+ correct:0,
+ explain:"El Manifiesto Ágil se firmó en Snowbird (Utah) en 2001 por 17 referentes del desarrollo de software. Define 4 valores y 12 principios."},
+
+{eje:"IV",topic:"Ágil vs Cascada",emoji:"⚡",
+ q:"¿Cuál es la diferencia entre el enfoque ágil y el cascada?",
+ opts:[
+  "La cascada planifica todo por adelantado y entrega al final (predictivo); el ágil entrega en iteraciones cortas, con feedback continuo, y abraza el cambio (adaptativo).",
+  "El ágil planifica todo al inicio y la cascada entrega por iteraciones.",
+  "Son lo mismo con distinto nombre.",
+  "El ágil no admite cambios y la cascada sí."],
+ correct:0,
+ explain:"Cascada = predictivo: planifica todo por adelantado y entrega al final. Ágil = adaptativo: entrega en iteraciones cortas, con feedback continuo del cliente, y abraza el cambio."},
+
+{eje:"IV",topic:"Historia de Usuario: formato",emoji:"📇",
+ ctx:"Para un sistema de biblioteca tenés que escribir una historia para que un socio pueda reservar un libro.",
+ q:"¿Cuál respeta el formato correcto de historia de usuario y quién la prioriza?",
+ opts:[
+  "«Como socio quiero reservar un libro disponible para asegurarme de retirarlo cuando vaya». La prioriza el Product Owner.",
+  "«El sistema deberá implementar un módulo de reservas con base de datos relacional». La prioriza el programador.",
+  "«Función reservarLibro(idLibro, idSocio)». La prioriza el Scrum Master.",
+  "«Reservas: 48 horas máximo». La prioriza el cliente sin intervención del equipo."],
+ correct:0,
+ explain:"El formato es «Como (rol) quiero (funcionalidad) para (beneficio)»: «Como socio quiero reservar un libro disponible para asegurarme de retirarlo». La prioriza el Product Owner, que representa al cliente y ordena el backlog según el valor."},
+
+{eje:"IV",topic:"Las 3 C de una historia",emoji:"🃏",
+ q:"¿Qué son las 3 C de una historia de usuario?",
+ opts:[
+  "Card (tarjeta escrita), Conversation (charla con el cliente) y Confirmation (criterios de aceptación).",
+  "Clase, Composición y Cardinalidad.",
+  "Código, Compilación y Commit.",
+  "Cliente, Contrato y Cronograma."],
+ correct:0,
+ explain:"Las 3 C de Ron Jeffries: Card (la tarjeta breve que la describe), Conversation (la conversación con el cliente que aporta el detalle) y Confirmation (los criterios de aceptación que confirman que está terminada)."},
+
+{eje:"IV",topic:"INVEST",emoji:"💎",
+ q:"¿Qué significa el acrónimo INVEST para una buena historia de usuario?",
+ opts:[
+  "Independiente, Negociable, Valiosa, Estimable, Small (pequeña) y Testeable.",
+  "Inicio, Negociación, Validación, Entrega, Sprint y Test.",
+  "Iterativo, Numérico, Visual, Estándar, Simple y Total.",
+  "Individuos, Negocio, Valor, Equipo, Software y Tiempo."],
+ correct:0,
+ explain:"INVEST describe una buena historia: Independiente, Negociable, Valiosa, Estimable, Small (pequeña, abordable en un sprint) y Testeable (verificable con criterios de aceptación)."},
+
+{eje:"IV",topic:"Story Points y Planning Poker",emoji:"🎴",
+ q:"¿Qué son los story points y el Planning Poker?",
+ opts:[
+  "Story points: medida relativa de esfuerzo/complejidad (no horas). Planning Poker: estimación por consenso con cartas (escala Fibonacci).",
+  "Story points: las horas exactas de cada tarea. Planning Poker: un juego de azar para asignar tareas.",
+  "Story points: la cantidad de líneas de código. Planning Poker: una reunión diaria.",
+  "Story points: el precio del proyecto. Planning Poker: el contrato con el cliente."],
+ correct:0,
+ explain:"Los story points miden de forma relativa el esfuerzo/complejidad de una historia (no en horas). El Planning Poker es una técnica de estimación por consenso en la que el equipo usa cartas (escala Fibonacci) para acordar el valor."},
+
+{eje:"IV",topic:"MVP",emoji:"🚀",
+ q:"¿Qué es un MVP (Producto Mínimo Viable)?",
+ opts:[
+  "La versión más chica que ya entrega valor y permite validar/aprender rápido.",
+  "El producto final completo con todas las funcionalidades.",
+  "Un prototipo descartable sin ningún valor para el usuario.",
+  "El documento de requisitos del sistema."],
+ correct:0,
+ explain:"El MVP (Minimum Viable Product) es la versión más pequeña del producto que ya entrega valor y permite validar hipótesis y aprender rápido del mercado/usuario, con el mínimo esfuerzo."},
+
+{eje:"IV",topic:"Roles de Scrum",emoji:"👥",
+ q:"¿Cuáles son los tres roles de Scrum?",
+ opts:[
+  "Product Owner (maximiza el valor y prioriza el backlog), Scrum Master (facilita el proceso y quita impedimentos) y Equipo de Desarrollo (construye el incremento).",
+  "Jefe de proyecto, analista y tester.",
+  "Cliente, proveedor y gerente.",
+  "Programador, diseñador y administrador de base de datos."],
+ correct:0,
+ explain:"Los tres roles de Scrum son: Product Owner (representa al cliente, prioriza el backlog y maximiza el valor), Scrum Master (facilita el proceso y remueve impedimentos) y Equipo de Desarrollo (autoorganizado, construye el incremento)."},
+
+{eje:"IV",topic:"Product Owner",emoji:"🧑‍💼",
+ q:"¿Cuál es la responsabilidad principal del Product Owner?",
+ opts:[
+  "Representar al cliente, priorizar el Product Backlog y maximizar el valor del producto.",
+  "Escribir todo el código del producto.",
+  "Facilitar las ceremonias y quitar impedimentos del equipo.",
+  "Aprobar las compras de hardware de la empresa."],
+ correct:0,
+ explain:"El Product Owner representa al cliente y al negocio: prioriza y gestiona el Product Backlog y decide qué aporta más valor, asegurando que el equipo construya primero lo más importante."},
+
+{eje:"IV",topic:"Scrum Master",emoji:"🧭",
+ q:"¿Cuál es el rol del Scrum Master?",
+ opts:[
+  "Facilitar el proceso Scrum y remover los impedimentos que frenan al equipo.",
+  "Priorizar el backlog y decidir qué se construye.",
+  "Ser el jefe que asigna tareas y controla a cada integrante.",
+  "Programar las funcionalidades más complejas."],
+ correct:0,
+ explain:"El Scrum Master es un facilitador y «servidor» del equipo: vela por que se sigan las prácticas de Scrum y remueve los impedimentos. No prioriza el backlog (eso es del Product Owner) ni es un jefe."},
+
+{eje:"IV",topic:"Sprint",emoji:"⏱️",dia:"scrum",
+ q:"¿Qué es un Sprint y cuáles son los eventos de Scrum?",
+ opts:[
+  "El Sprint es una iteración de 1 a 4 semanas que produce un incremento usable; eventos: Planning, Daily, Review y Retrospective.",
+  "El Sprint es una reunión de 15 minutos; el único evento es el Daily.",
+  "El Sprint es el documento de requisitos; los eventos son las pruebas.",
+  "El Sprint es el rol que prioriza; los eventos son los roles."],
+ correct:0,
+ explain:"El Sprint es la iteración de Scrum (de 1 a 4 semanas) que produce un incremento de producto usable. Sus eventos son: Sprint Planning, Daily (reunión diaria), Sprint Review y Retrospective."},
+
+{eje:"IV",topic:"Pilares de Scrum",emoji:"🏛️",
+ q:"¿Cuáles son los 3 pilares de Scrum?",
+ opts:[
+  "Transparencia, inspección y adaptación.",
+  "Planificación, ejecución y control.",
+  "Roles, eventos y artefactos.",
+  "Análisis, diseño y pruebas."],
+ correct:0,
+ explain:"Los 3 pilares del control empírico de Scrum son: transparencia (todos ven lo mismo), inspección (se revisa con frecuencia) y adaptación (se ajusta según lo inspeccionado)."},
+
+{eje:"IV",topic:"Flujo de Scrum",emoji:"🔁",dia:"scrum",
+ q:"¿Cuál es el flujo correcto de Scrum?",
+ opts:[
+  "Product Backlog → Sprint Planning → Sprint Backlog → Sprint (con Daily) → Incremento → Review → Retrospective → siguiente sprint.",
+  "Cascada → Diseño → Código → Pruebas → Entrega.",
+  "Obtención → Análisis → Especificación → Validación.",
+  "Inicio → Elaboración → Construcción → Transición."],
+ correct:0,
+ explain:"El flujo de Scrum: del Product Backlog se selecciona en el Sprint Planning el Sprint Backlog, se ejecuta el Sprint (con Daily) que produce un Incremento, se hace el Sprint Review y la Retrospective, y se repite en el siguiente sprint."},
+
+{eje:"IV",topic:"Backlog",emoji:"📋",
+ q:"¿Qué es el Product Backlog?",
+ opts:[
+  "Una lista priorizada de todo lo que el producto necesita.",
+  "El listado de errores encontrados en producción.",
+  "El cronograma fijo de entregas del proyecto.",
+  "El conjunto de pruebas unitarias del sistema."],
+ correct:0,
+ explain:"El Product Backlog es la lista priorizada de todo lo que el producto necesita (funcionalidades, mejoras, correcciones). El Product Owner lo ordena por valor y lo mantiene vivo."},
+
+{eje:"IV",topic:"Scrum vs Kanban",emoji:"📊",
+ q:"¿Cuál es la diferencia entre Scrum y Kanban?",
+ opts:[
+  "Scrum trabaja en iteraciones de tiempo fijo (sprints) con roles y eventos definidos; Kanban es flujo continuo en un tablero que limita el WIP, sin sprints ni roles obligatorios.",
+  "Scrum es flujo continuo y Kanban trabaja por sprints.",
+  "Son idénticos.",
+  "Scrum es predictivo y Kanban es cascada."],
+ correct:0,
+ explain:"Scrum: iteraciones de tiempo fijo (sprints), con roles y eventos definidos. Kanban: flujo continuo visualizado en un tablero que limita el trabajo en progreso (WIP), sin sprints ni roles obligatorios."},
+
+{eje:"IV",topic:"Kanban: WIP",emoji:"🚦",
+ ctx:"Un equipo usa un tablero con columnas «Por hacer», «En progreso» y «Hecho», mueve tarjetas de izquierda a derecha y pone un tope de cuántas tarjetas puede haber a la vez en «En progreso» para no saturarse.",
+ q:"¿Qué técnica ágil aplican y qué están limitando?",
+ opts:[
+  "Kanban: limitan el WIP (Work In Progress, trabajo en curso) para mejorar el flujo.",
+  "Scrum: limitan la duración del sprint.",
+  "Cascada: limitan las fases secuenciales.",
+  "XP: limitan la cantidad de tests."],
+ correct:0,
+ explain:"Es Kanban: visualiza el flujo en un tablero y limita el WIP (Work In Progress), es decir la cantidad de tareas en curso simultáneas, para evitar la saturación y mejorar el flujo de trabajo."},
+
+{eje:"IV",topic:"Kanban: métricas",emoji:"📈",
+ q:"¿Qué métricas usa Kanban?",
+ opts:[
+  "Lead time, cycle time y throughput (con el diagrama de flujo acumulado).",
+  "Story points, velocity y burndown.",
+  "Cobertura, complejidad ciclomática y deuda técnica.",
+  "MRR, churn y CAC."],
+ correct:0,
+ explain:"Kanban mide el flujo con: lead time (tiempo total desde el pedido hasta la entrega), cycle time (tiempo de trabajo activo) y throughput (cantidad entregada por unidad de tiempo), apoyándose en el diagrama de flujo acumulado."},
+
+{eje:"IV",topic:"Prácticas de XP",emoji:"🧗‍♂️",
+ q:"¿Cuáles de estas son prácticas de Extreme Programming (XP)?",
+ opts:[
+  "Pair programming, TDD, integración continua, refactoring, propiedad colectiva del código y cliente en el sitio.",
+  "Sprints, Daily, Review y Retrospective.",
+  "Lead time, cycle time y throughput.",
+  "Inicio, elaboración, construcción y transición."],
+ correct:0,
+ explain:"XP es una metodología ágil centrada en la calidad técnica. Sus prácticas incluyen: programación en parejas (pair programming), desarrollo guiado por pruebas (TDD), integración continua, refactoring, propiedad colectiva del código y cliente en el sitio."},
+
+{eje:"IV",topic:"Scrum vs Kanban vs XP",emoji:"🆚",
+ q:"¿Cuál es el foco principal de Scrum, Kanban y XP respectivamente?",
+ opts:[
+  "Scrum: roles y eventos (sprints). Kanban: limitar el WIP (flujo continuo). XP: calidad del código (TDD, pair).",
+  "Los tres se enfocan en lo mismo: la documentación.",
+  "Scrum: el código; Kanban: los roles; XP: los sprints.",
+  "Scrum: el WIP; Kanban: el código; XP: los eventos."],
+ correct:0,
+ explain:"Scrum se centra en roles y eventos, trabajando por sprints de tiempo fijo. Kanban se centra en limitar el WIP con flujo continuo. XP se centra en la calidad del código con prácticas técnicas como TDD y pair programming."},
+
+{eje:"IV",topic:"Design Sprint",emoji:"🎨",
+ q:"¿Cuáles son las 5 fases del Design Sprint?",
+ opts:[
+  "Entender, idear, decidir, prototipar y probar (un día cada una).",
+  "Planificar, diseñar, codificar, probar y desplegar.",
+  "Inicio, elaboración, construcción, transición y cierre.",
+  "Obtener, analizar, especificar, validar y gestionar."],
+ correct:0,
+ explain:"El Design Sprint (de Google Ventures) dura cinco días, uno por fase: entender, idear, decidir, prototipar y probar. Permite validar ideas con usuarios reales antes de invertir en el desarrollo completo."}
+];
+
+/* ============================================================
+   PREGUNTAS DEL PARCIAL (Primer Parcial · Comisión A · 2024)
+   Transcripción del examen real. correct en índice 0 (se baraja).
+   ============================================================ */
+const PARCIAL = [
+{eje:"I",parcial:true,topic:"El software se deteriora",emoji:"📉",
+ q:"¿Qué significado tiene decir que el software se deteriora?",
+ opts:[
+  "La tasa de fallos aumenta a consecuencia de los cambios.",
+  "El deterioro obedece a la cantidad de usuarios y al tiempo de uso prolongado.",
+  "Se produce un desgaste físico por el uso prolongado en el tiempo.",
+  "Los usuarios pierden interés en el producto a lo largo del tiempo."],
+ correct:0,
+ explain:"El software NO se desgasta físicamente como el hardware, pero se deteriora: cada cambio o mantenimiento introduce posibles errores, por eso la tasa de fallos aumenta a consecuencia de los cambios."},
+
+{eje:"I",parcial:true,topic:"Reutilización",emoji:"♻️",
+ q:"¿En qué consiste la reutilización?",
+ opts:[
+  "Diseño e implementación de componentes de modo que puedan ser usados en muchos programas diferentes.",
+  "Diseño e implementación de componentes de modo que solo funcionen en un tipo determinado de sistema.",
+  "Uso adecuado de los componentes de software para determinadas aplicaciones para mejorar la calidad.",
+  "Análisis y diseño de componentes de modo que solo funcionen en un tipo determinado de sistema."],
+ correct:0,
+ explain:"La reutilización busca diseñar e implementar componentes lo suficientemente generales como para poder usarse en muchos programas diferentes, no atados a un único sistema."},
+
+{eje:"I",parcial:true,topic:"Objetivo de la Ingeniería de Software",emoji:"🎯",
+ q:"¿Qué características del desarrollo persigue la ingeniería del software?",
+ opts:[
+  "Economía, confiabilidad y eficiencia.",
+  "Bajo costo, seguridad y calidad.",
+  "Funcionalidad, verificación y objetividad.",
+  "Facilidad, objetividad y variabilidad."],
+ correct:0,
+ explain:"La definición clásica de IS busca producir software de manera económica, que sea confiable y que funcione de forma eficiente sobre máquinas reales."},
+
+{eje:"I",parcial:true,topic:"Enfoque según IEEE",emoji:"📏",
+ q:"Según la IEEE, ¿qué características tiene el enfoque aplicado a la ingeniería del software?",
+ opts:[
+  "Sistemático, disciplinado y cuantificable.",
+  "Coordinado, ordenado y reutilizado.",
+  "Coordinado, ordenado y mejorado.",
+  "Verificable, estimable y amigable."],
+ correct:0,
+ explain:"La IEEE define la IS como la aplicación de un enfoque sistemático, disciplinado y cuantificable al desarrollo, operación y mantenimiento del software."},
+
+{eje:"I",parcial:true,topic:"Herramientas de la IS",emoji:"🛠️",
+ q:"¿Qué proporcionan las herramientas de la ingeniería del software?",
+ opts:[
+  "Apoyo automatizado o semiautomatizado para el proceso y los métodos.",
+  "Apoyo automatizado o semiautomatizado para estimular el desarrollo.",
+  "Apoyo automatizado o semiautomatizado para la ciencia y la técnica.",
+  "Apoyo automatizado y semiautomatizado para la calidad y la economía."],
+ correct:0,
+ explain:"En las capas de la IS (Pressman), las herramientas brindan apoyo automatizado o semiautomatizado a las dos capas inferiores: el proceso y los métodos."},
+
+{eje:"I",parcial:true,topic:"El proceso de la IS",emoji:"⚙️",
+ q:"¿Qué define el proceso de la ingeniería del software?",
+ opts:[
+  "La estructura que debe establecerse para la obtención eficaz de la tecnología de ingeniería de software.",
+  "Parámetros que deben establecerse para la obtención de buenos resultados.",
+  "Resultados esperados que reflejen la evolución de un proceso.",
+  "La estructura que debe establecerse para la obtención de la calidad."],
+ correct:0,
+ explain:"El proceso es el fundamento de la IS: define la estructura (el marco de actividades) que debe establecerse para la entrega/obtención eficaz de la tecnología de ingeniería de software."},
+
+{eje:"I",parcial:true,topic:"Los métodos de la IS",emoji:"🧰",
+ q:"¿Qué proporcionan los métodos de la ingeniería del software?",
+ opts:[
+  "La experiencia técnica (el «cómo») para elaborar software.",
+  "Parámetros prefijados de calidad y cumplimiento.",
+  "Buenos resultados en función de los procesos.",
+  "Niveles adecuados de cumplimiento de acuerdo al alcance."],
+ correct:0,
+ explain:"Los métodos aportan los conocimientos técnicos —el «cómo»— para construir el software: tareas de comunicación, análisis, diseño, codificación, prueba y soporte."},
+
+{eje:"I",parcial:true,topic:"Actividades del proceso",emoji:"☂️",
+ q:"¿Cuál de estas actividades NO forma parte de la estructura general del proceso en la ingeniería del software?",
+ opts:[
+  "Maximización.",
+  "Modelado.",
+  "Planeación.",
+  "Despliegue."],
+ correct:0,
+ explain:"Las actividades marco del proceso son comunicación, planeación, modelado, construcción y despliegue. «Maximización» no es una de ellas."},
+
+{eje:"I",parcial:true,topic:"Modelo en cascada",emoji:"🌊",dia:"cascada",
+ q:"¿Qué sugiere el ciclo de vida del software para el modelo de proceso en cascada?",
+ opts:[
+  "Un enfoque sistemático y secuencial.",
+  "Un enfoque recursivo y asistido.",
+  "Un enfoque sintético y específico.",
+  "Un enfoque desestructurado y no lineal."],
+ correct:0,
+ explain:"La cascada propone un enfoque sistemático y secuencial: cada fase se completa antes de pasar a la siguiente, en orden lineal."},
+
+{eje:"I",parcial:true,topic:"Modelo incremental",emoji:"🧱",
+ q:"En el modelo de proceso incremental, ¿qué produce cada secuencia lineal de actividades?",
+ opts:[
+  "Incrementos de software susceptibles de entregarse.",
+  "Fragmentos de software para la entrega continua.",
+  "Incrementos de modelado verificados y publicados.",
+  "Componentes de software reutilizables."],
+ correct:0,
+ explain:"El modelo incremental aplica secuencias lineales conforme avanza el tiempo; cada secuencia lineal produce «incrementos» del software susceptibles de entregarse al cliente."},
+
+{eje:"I",parcial:true,topic:"Utilidad del incremental",emoji:"👥",
+ q:"¿Para qué es útil en particular el proceso incremental?",
+ opts:[
+  "Cuando hay baja disposición de personal para una implementación completa.",
+  "Ante la indeterminación de los requerimientos para un caso de uso.",
+  "Para requerimientos complejos y software de calidad.",
+  "Cuando hay alta disposición de personal y avances de implementación parciales."],
+ correct:0,
+ explain:"El incremental es útil cuando no se cuenta con personal suficiente para una implementación completa en el plazo: se entrega primero un incremento central y luego se suman los demás."},
+
+{eje:"I",parcial:true,topic:"Procesos evolutivos",emoji:"🔄",
+ q:"¿Cómo son los procesos evolutivos para el ciclo de vida de un software?",
+ opts:[
+  "Iterativos.",
+  "Evaluativos.",
+  "Reiterativos.",
+  "Imperativos."],
+ correct:0,
+ explain:"Los modelos evolutivos son iterativos: permiten desarrollar versiones cada vez más completas del software a través de ciclos que se repiten."},
+
+{eje:"I",parcial:true,topic:"Modelo espiral",emoji:"🌀",
+ q:"¿Cómo se desarrolla el software en un modelo espiral?",
+ opts:[
+  "Mediante entregas evolutivas.",
+  "Mediante entregas sintéticas.",
+  "Mediante entregas simplificadas.",
+  "Mediante entregas evaluativas."],
+ correct:0,
+ explain:"El modelo espiral es evolutivo: produce entregas evolutivas (versiones cada vez más completas) en cada vuelta de la espiral, guiadas por el análisis de riesgos."},
+
+{eje:"I",parcial:true,topic:"Actividades del espiral",emoji:"🧭",
+ q:"¿Qué actividad NO corresponde al modelo en espiral?",
+ opts:[
+  "Inicialización.",
+  "Comunicación.",
+  "Planeación.",
+  "Construcción."],
+ correct:0,
+ explain:"Las regiones de tareas del espiral son comunicación con el cliente, planeación, análisis de riesgos, ingeniería, construcción y adaptación, y evaluación del cliente. «Inicialización» no es una de ellas."},
+
+{eje:"III",parcial:true,topic:"Objetos y clases",emoji:"🧱",dia:"clases",
+ q:"¿Qué relación hay entre objetos y clases?",
+ opts:[
+  "Los objetos se representan y agrupan mediante clases.",
+  "La asociación de los objetos se establece por algunas responsabilidades.",
+  "Las clases se distribuyen de acuerdo a la funcionalidad.",
+  "Los objetos se pueden distribuir de acuerdo a los procesos."],
+ correct:0,
+ explain:"La clase es el molde que representa y agrupa a los objetos: cada objeto es una instancia concreta de su clase, que define sus atributos y métodos comunes."},
+
+{eje:"III",parcial:true,topic:"Responsabilidades de una clase",emoji:"🏷️",
+ q:"¿Cómo se distribuyen las definiciones de responsabilidades en una clase?",
+ opts:[
+  "En atributos y métodos.",
+  "En funciones y procesos.",
+  "En datos y sus flujos.",
+  "En validaciones y relaciones."],
+ correct:0,
+ explain:"Una clase encapsula sus responsabilidades en atributos (los datos/estado) y métodos (el comportamiento/operaciones)."},
+
+{eje:"III",parcial:true,topic:"Para qué se usa UML",emoji:"🎨",dia:"uml",
+ q:"¿Para qué se utiliza UML?",
+ opts:[
+  "Para documentar el análisis y diseño de un sistema de software.",
+  "Para verificar el proceso de implementación de un sistema de software.",
+  "Para el desarrollo de calidad de un sistema de software.",
+  "Para implementar la arquitectura de un sistema de software."],
+ correct:0,
+ explain:"UML es un lenguaje de modelado: sirve para documentar (modelar gráficamente) el análisis y el diseño de un sistema orientado a objetos. Es notación, no implementación."},
+
+{eje:"III",parcial:true,topic:"Qué es UML",emoji:"📐",
+ q:"¿Qué es UML?",
+ opts:[
+  "Lenguaje Unificado de Modelado.",
+  "Lectura Unificada de Modelos.",
+  "Lenguaje Universal de Maquetación.",
+  "Unificación de Modelado Lineal."],
+ correct:0,
+ explain:"UML significa Unified Modeling Language: Lenguaje Unificado de Modelado, el estándar gráfico para modelar sistemas orientados a objetos."},
+
+{eje:"III",parcial:true,topic:"Diagrama de Casos de Uso",emoji:"🎭",dia:"usecase",
+ q:"¿Para qué se usa el diagrama de Casos de Uso?",
+ opts:[
+  "Para mostrar una vista del sistema desde la perspectiva del usuario.",
+  "Para diseñar la implementación de las funciones del sistema.",
+  "Para asegurar la calidad de la implementación de un sistema.",
+  "Para mostrar el procesamiento de los flujos de datos."],
+ correct:0,
+ explain:"El diagrama de casos de uso muestra el sistema desde la perspectiva del usuario: qué hacen los actores con el sistema (sus objetivos), no el cómo se implementa ni los flujos de datos."},
+
+{eje:"III",parcial:true,topic:"Diagrama de secuencia",emoji:"⏩",dia:"secuencia",
+ q:"¿Para qué se usan los diagramas de secuencia?",
+ opts:[
+  "Para mostrar las interacciones entre clases o instancias de objetos a través del tiempo.",
+  "Para mostrar las relaciones entre procesos a través de los flujos de datos.",
+  "Para mostrar las relaciones de generalización entre objetos que interactúan.",
+  "Para mostrar las interacciones entre procesos a través de los flujos de datos."],
+ correct:0,
+ explain:"El diagrama de secuencia muestra el orden temporal de los mensajes intercambiados entre clases u objetos: las interacciones a través del tiempo a lo largo de sus líneas de vida."}
+];
+
+/* ============================================================
+   DIAGRAMAS SVG (ilustraciones por tema)
+   ============================================================ */
+function diagramSVG(key){
+  const c={bd:"#9aa5d6",t:"#e8ecff",n:"#3df5ff",g:"#27e8a7",p:"#b388ff",o:"#ffa53d",y:"#ffd84d"};
+  const W=t=>`font-family:monospace;font-size:11px;fill:${c.t}`;
+  const box=(x,y,w,h,col,r=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="none" stroke="${col}" stroke-width="2"/>`;
+  const D={
+  dfd:`<svg viewBox="0 0 320 150"><rect x="6" y="55" width="56" height="34" rx="4" fill="none" stroke="${c.o}" stroke-width="2"/><text x="34" y="76" text-anchor="middle" style="${W()}">Entidad</text>
+    <circle cx="160" cy="72" r="30" fill="none" stroke="${c.n}" stroke-width="2"/><text x="160" y="69" text-anchor="middle" style="${W()}">Proceso</text><text x="160" y="82" text-anchor="middle" style="${W()}">1.0</text>
+    <line x1="200" y1="118" x2="280" y2="118" stroke="${c.g}" stroke-width="2"/><line x1="200" y1="130" x2="280" y2="130" stroke="${c.g}" stroke-width="2"/><text x="240" y="113" text-anchor="middle" style="${W()}">Almacen D1</text>
+    <line x1="62" y1="72" x2="128" y2="72" stroke="${c.bd}" stroke-width="2" marker-end="url(#ar)"/><text x="95" y="64" text-anchor="middle" style="font-family:monospace;font-size:9px;fill:${c.bd}">flujo</text>
+    <line x1="160" y1="102" x2="160" y2="124" stroke="${c.bd}" stroke-width="2" marker-end="url(#ar)"/>
+    <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="${c.bd}"/></marker></defs></svg>`,
+  contexto:`<svg viewBox="0 0 320 150"><circle cx="160" cy="75" r="40" fill="none" stroke="${c.n}" stroke-width="2"/><text x="160" y="72" text-anchor="middle" style="${W()}">SISTEMA</text><text x="160" y="86" text-anchor="middle" style="font-family:monospace;font-size:9px;fill:${c.bd}">(nivel 0)</text>
+    <rect x="6" y="20" width="58" height="30" rx="4" fill="none" stroke="${c.o}" stroke-width="2"/><text x="35" y="39" text-anchor="middle" style="${W()}">Actor A</text>
+    <rect x="256" y="100" width="58" height="30" rx="4" fill="none" stroke="${c.o}" stroke-width="2"/><text x="285" y="119" text-anchor="middle" style="${W()}">Actor B</text>
+    <line x1="64" y1="42" x2="124" y2="62" stroke="${c.bd}" stroke-width="2"/><line x1="200" y1="90" x2="256" y2="112" stroke="${c.bd}" stroke-width="2"/></svg>`,
+  usecase:`<svg viewBox="0 0 330 160"><circle cx="26" cy="55" r="9" fill="none" stroke="${c.t}" stroke-width="2"/><line x1="26" y1="64" x2="26" y2="90" stroke="${c.t}" stroke-width="2"/><line x1="12" y1="74" x2="40" y2="74" stroke="${c.t}" stroke-width="2"/><line x1="26" y1="90" x2="16" y2="108" stroke="${c.t}" stroke-width="2"/><line x1="26" y1="90" x2="36" y2="108" stroke="${c.t}" stroke-width="2"/><text x="26" y="124" text-anchor="middle" style="${W()}">Cliente</text>
+    <rect x="80" y="14" width="170" height="132" rx="10" fill="none" stroke="${c.bd}" stroke-width="1.5"/><text x="165" y="30" text-anchor="middle" style="font-family:monospace;font-size:9px;fill:${c.bd}">Sistema ATM</text>
+    <ellipse cx="150" cy="55" rx="50" ry="16" fill="none" stroke="${c.n}" stroke-width="2"/><text x="150" y="59" text-anchor="middle" style="${W()}">Retirar dinero</text>
+    <ellipse cx="150" cy="110" rx="55" ry="16" fill="none" stroke="${c.g}" stroke-width="2"/><text x="150" y="114" text-anchor="middle" style="${W()}">Autenticar</text>
+    <line x1="40" y1="80" x2="100" y2="58" stroke="${c.bd}" stroke-width="2"/>
+    <line x1="150" y1="71" x2="150" y2="94" stroke="${c.p}" stroke-width="2" stroke-dasharray="4 3"/><text x="200" y="86" style="font-family:monospace;font-size:9px;fill:${c.p}">«include»</text></svg>`,
+  clases:`<svg viewBox="0 0 320 160"><rect x="20" y="20" width="110" height="120" rx="6" fill="none" stroke="${c.n}" stroke-width="2"/><line x1="20" y1="44" x2="130" y2="44" stroke="${c.n}" stroke-width="1.5"/><line x1="20" y1="96" x2="130" y2="96" stroke="${c.n}" stroke-width="1.5"/><text x="75" y="37" text-anchor="middle" style="${W()}">Cliente</text><text x="28" y="60" style="font-family:monospace;font-size:9px;fill:${c.t}">+nombre</text><text x="28" y="74" style="font-family:monospace;font-size:9px;fill:${c.t}">+email</text><text x="28" y="112" style="font-family:monospace;font-size:9px;fill:${c.t}">+hacerPedido()</text>
+    <rect x="200" y="40" width="100" height="80" rx="6" fill="none" stroke="${c.o}" stroke-width="2"/><line x1="200" y1="62" x2="300" y2="62" stroke="${c.o}" stroke-width="1.5"/><text x="250" y="55" text-anchor="middle" style="${W()}">Pedido</text><text x="208" y="80" style="font-family:monospace;font-size:9px;fill:${c.t}">+fecha</text><text x="208" y="94" style="font-family:monospace;font-size:9px;fill:${c.t}">+total</text>
+    <line x1="130" y1="80" x2="200" y2="80" stroke="${c.bd}" stroke-width="2"/><text x="140" y="74" style="font-family:monospace;font-size:10px;fill:${c.g}">1</text><text x="188" y="74" style="font-family:monospace;font-size:10px;fill:${c.g}">*</text></svg>`,
+  secuencia:`<svg viewBox="0 0 300 160"><rect x="30" y="14" width="70" height="24" rx="5" fill="none" stroke="${c.n}" stroke-width="2"/><text x="65" y="30" text-anchor="middle" style="${W()}">:Cliente</text><line x1="65" y1="38" x2="65" y2="150" stroke="${c.bd}" stroke-width="1" stroke-dasharray="4 3"/>
+    <rect x="190" y="14" width="80" height="24" rx="5" fill="none" stroke="${c.o}" stroke-width="2"/><text x="230" y="30" text-anchor="middle" style="${W()}">:Sistema</text><line x1="230" y1="38" x2="230" y2="150" stroke="${c.bd}" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="65" y1="60" x2="230" y2="60" stroke="${c.t}" stroke-width="2" marker-end="url(#a2)"/><text x="147" y="54" text-anchor="middle" style="font-family:monospace;font-size:9px;fill:${c.t}">pedir()</text>
+    <line x1="230" y1="100" x2="65" y2="100" stroke="${c.g}" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#a2)"/><text x="147" y="94" text-anchor="middle" style="font-family:monospace;font-size:9px;fill:${c.g}">respuesta</text>
+    <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="${c.t}"/></marker></defs></svg>`,
+  der:`<svg viewBox="0 0 320 130"><rect x="14" y="48" width="80" height="36" rx="4" fill="none" stroke="${c.n}" stroke-width="2"/><text x="54" y="70" text-anchor="middle" style="${W()}">CLIENTE</text>
+    <polygon points="160,40 200,66 160,92 120,66" fill="none" stroke="${c.o}" stroke-width="2"/><text x="160" y="70" text-anchor="middle" style="font-family:monospace;font-size:9px;fill:${c.t}">realiza</text>
+    <rect x="226" y="48" width="80" height="36" rx="4" fill="none" stroke="${c.n}" stroke-width="2"/><text x="266" y="70" text-anchor="middle" style="${W()}">PEDIDO</text>
+    <line x1="94" y1="66" x2="120" y2="66" stroke="${c.bd}" stroke-width="2"/><text x="104" y="60" style="font-family:monospace;font-size:10px;fill:${c.g}">1</text>
+    <line x1="200" y1="66" x2="226" y2="66" stroke="${c.bd}" stroke-width="2"/><text x="212" y="60" style="font-family:monospace;font-size:10px;fill:${c.g}">N</text></svg>`,
+  cascada:`<svg viewBox="0 0 300 160">${[["Requisitos",10,10,c.n],["Diseño",70,42,c.n],["Codigo",130,74,c.o],["Pruebas",190,106,c.o],["Manten.",250,138,c.g]].map(([t,x,y,col],i)=>`<rect x="${x}" y="${y-2}" width="64" height="22" rx="4" fill="none" stroke="${col}" stroke-width="2"/><text x="${x+32}" y="${y+13}" text-anchor="middle" style="${W()}">${t}</text>`).join("")}
+    <line x1="74" y1="20" x2="74" y2="40" stroke="${c.bd}" stroke-width="2"/><line x1="134" y1="52" x2="134" y2="72" stroke="${c.bd}" stroke-width="2"/><line x1="194" y1="84" x2="194" y2="104" stroke="${c.bd}" stroke-width="2"/><line x1="254" y1="116" x2="254" y2="136" stroke="${c.bd}" stroke-width="2"/></svg>`,
+  vmodel:`<svg viewBox="0 0 320 160"><text x="36" y="24" style="${W()}">Requisitos</text><text x="70" y="60" style="${W()}">Diseño</text><text x="104" y="96" style="${W()}">Codigo</text><text x="180" y="96" style="font-family:monospace;font-size:11px;fill:${c.g}">P.unit.</text><text x="214" y="60" style="font-family:monospace;font-size:11px;fill:${c.g}">P.integr.</text><text x="244" y="24" style="font-family:monospace;font-size:11px;fill:${c.g}">P.acept.</text>
+    <line x1="60" y1="30" x2="128" y2="100" stroke="${c.n}" stroke-width="2"/><line x1="128" y1="100" x2="196" y2="100" stroke="${c.bd}" stroke-width="2"/><line x1="196" y1="100" x2="264" y2="30" stroke="${c.g}" stroke-width="2"/>
+    <line x1="62" y1="18" x2="250" y2="18" stroke="${c.p}" stroke-width="1.5" stroke-dasharray="4 3"/><text x="156" y="13" text-anchor="middle" style="font-family:monospace;font-size:9px;fill:${c.p}">valida</text></svg>`,
+  scrum:`<svg viewBox="0 0 330 130"><rect x="6" y="48" width="64" height="34" rx="5" fill="none" stroke="${c.p}" stroke-width="2"/><text x="38" y="62" text-anchor="middle" style="font-family:monospace;font-size:9px;fill:${c.t}">Product</text><text x="38" y="74" text-anchor="middle" style="font-family:monospace;font-size:9px;fill:${c.t}">Backlog</text>
+    <circle cx="160" cy="65" r="38" fill="none" stroke="${c.n}" stroke-width="2" stroke-dasharray="5 4"/><text x="160" y="60" text-anchor="middle" style="${W()}">Sprint</text><text x="160" y="74" text-anchor="middle" style="font-family:monospace;font-size:9px;fill:${c.bd}">1-4 sem</text>
+    <rect x="262" y="48" width="64" height="34" rx="5" fill="none" stroke="${c.g}" stroke-width="2"/><text x="294" y="69" text-anchor="middle" style="${W()}">Increm.</text>
+    <line x1="70" y1="65" x2="120" y2="65" stroke="${c.bd}" stroke-width="2" marker-end="url(#a3)"/><line x1="198" y1="65" x2="262" y2="65" stroke="${c.bd}" stroke-width="2" marker-end="url(#a3)"/>
+    <path d="M294 82 Q294 118 160 112 Q40 118 38 82" fill="none" stroke="${c.bd}" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a3)"/>
+    <defs><marker id="a3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="${c.bd}"/></marker></defs></svg>`,
+  ciclovida:`<svg viewBox="0 0 330 120">${["Comunic.","Planif.","Modelado","Constr.","Despliegue","Manten."].map((t,i)=>{const x=6+i*54;return `<rect x="${x}" y="44" width="48" height="30" rx="5" fill="none" stroke="${i<3?c.n:i<5?c.o:c.g}" stroke-width="2"/><text x="${x+24}" y="63" text-anchor="middle" style="font-family:monospace;font-size:8.5px;fill:${c.t}">${t}</text>${i<5?`<line x1="${x+48}" y1="59" x2="${x+54}" y2="59" stroke="${c.bd}" stroke-width="2"/>`:""}`}).join("")}<path d="M318 74 Q318 104 162 104 Q30 104 30 74" fill="none" stroke="${c.p}" stroke-width="1.5" stroke-dasharray="4 3"/><text x="170" y="100" text-anchor="middle" style="font-family:monospace;font-size:9px;fill:${c.p}">evolucion</text></svg>`,
+  bpmn:`<svg viewBox="0 0 320 120"><circle cx="24" cy="60" r="12" fill="none" stroke="${c.g}" stroke-width="2"/><rect x="64" y="46" width="60" height="28" rx="5" fill="none" stroke="${c.n}" stroke-width="2"/><text x="94" y="64" text-anchor="middle" style="font-family:monospace;font-size:9px;fill:${c.t}">Tarea</text>
+    <polygon points="170,60 186,44 202,60 186,76" fill="none" stroke="${c.o}" stroke-width="2"/><line x1="178" y1="52" x2="194" y2="68" stroke="${c.o}" stroke-width="2"/><line x1="194" y1="52" x2="178" y2="68" stroke="${c.o}" stroke-width="2"/><text x="186" y="92" text-anchor="middle" style="font-family:monospace;font-size:8px;fill:${c.o}">AND</text>
+    <rect x="240" y="30" width="60" height="24" rx="5" fill="none" stroke="${c.n}" stroke-width="2"/><rect x="240" y="68" width="60" height="24" rx="5" fill="none" stroke="${c.n}" stroke-width="2"/>
+    <line x1="36" y1="60" x2="64" y2="60" stroke="${c.bd}" stroke-width="2"/><line x1="124" y1="60" x2="170" y2="60" stroke="${c.bd}" stroke-width="2"/><line x1="202" y1="60" x2="240" y2="42" stroke="${c.bd}" stroke-width="2"/><line x1="202" y1="60" x2="240" y2="80" stroke="${c.bd}" stroke-width="2"/></svg>`,
+  uml:`<svg viewBox="0 0 320 140"><rect x="120" y="8" width="80" height="26" rx="6" fill="none" stroke="${c.p}" stroke-width="2"/><text x="160" y="25" text-anchor="middle" style="${W()}">UML 2 (14)</text>
+    <rect x="20" y="58" width="120" height="24" rx="5" fill="none" stroke="${c.n}" stroke-width="2"/><text x="80" y="74" text-anchor="middle" style="font-family:monospace;font-size:9px;fill:${c.t}">7 Estructurales</text>
+    <rect x="180" y="58" width="120" height="24" rx="5" fill="none" stroke="${c.o}" stroke-width="2"/><text x="240" y="74" text-anchor="middle" style="font-family:monospace;font-size:9px;fill:${c.t}">7 Comportamiento</text>
+    <text x="80" y="104" text-anchor="middle" style="font-family:monospace;font-size:8.5px;fill:${c.bd}">Clases·Componentes·</text><text x="80" y="116" text-anchor="middle" style="font-family:monospace;font-size:8.5px;fill:${c.bd}">Despliegue·Paquetes...</text>
+    <text x="240" y="104" text-anchor="middle" style="font-family:monospace;font-size:8.5px;fill:${c.bd}">Casos uso·Secuencia·</text><text x="240" y="116" text-anchor="middle" style="font-family:monospace;font-size:8.5px;fill:${c.bd}">Actividad·Estados...</text>
+    <line x1="140" y1="34" x2="80" y2="58" stroke="${c.bd}" stroke-width="2"/><line x1="180" y1="34" x2="240" y2="58" stroke="${c.bd}" stroke-width="2"/></svg>`,
+  reqproc:`<svg viewBox="0 0 330 110">${["Obtencion","Analisis","Especific.","Validacion"].map((t,i)=>{const x=8+i*80;return `<rect x="${x}" y="40" width="70" height="30" rx="6" fill="none" stroke="${[c.n,c.n,c.o,c.g][i]}" stroke-width="2"/><text x="${x+35}" y="59" text-anchor="middle" style="font-family:monospace;font-size:9px;fill:${c.t}">${t}</text>${i<3?`<line x1="${x+70}" y1="55" x2="${x+80}" y2="55" stroke="${c.bd}" stroke-width="2" marker-end="url(#a4)"/>`:""}`}).join("")}<path d="M308 70 Q308 98 165 98 Q40 98 43 70" fill="none" stroke="${c.p}" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a4)"/><text x="172" y="94" text-anchor="middle" style="font-family:monospace;font-size:9px;fill:${c.p}">cambios</text><defs><marker id="a4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="${c.bd}"/></marker></defs></svg>`,
+  estructvsoo:`<svg viewBox="0 0 320 130"><rect x="14" y="40" width="130" height="70" rx="8" fill="none" stroke="${c.n}" stroke-width="2"/><text x="79" y="58" text-anchor="middle" style="${W()}">Estructurado</text><text x="79" y="78" text-anchor="middle" style="font-family:monospace;font-size:9px;fill:${c.bd}">Funciones + datos</text><text x="79" y="92" text-anchor="middle" style="font-family:monospace;font-size:9px;fill:${c.bd}">separados · DFD/DER</text>
+    <rect x="176" y="40" width="130" height="70" rx="8" fill="none" stroke="${c.o}" stroke-width="2"/><text x="241" y="58" text-anchor="middle" style="${W()}">Orient. Objetos</text><text x="241" y="78" text-anchor="middle" style="font-family:monospace;font-size:9px;fill:${c.bd}">datos + metodos</text><text x="241" y="92" text-anchor="middle" style="font-family:monospace;font-size:9px;fill:${c.bd}">juntos · UML</text>
+    <text x="160" y="22" text-anchor="middle" style="${W()}">Paradigmas de analisis</text></svg>`
+  };
+  return D[key]||"";
+}
+
+/* ============================================================
+   MOTOR
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const modalRoot = $("#modalRoot");
+const PROF_NAME = "Prof. Syniuk";
+
+function profSVG(extra){
+  return `<svg class="prof bob ${extra||''}" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs><linearGradient id="coat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9eefc"/><stop offset="1" stop-color="#c3cdf0"/></linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.4" r="0.6"><stop offset="0" stop-color="#3df5ff" stop-opacity=".5"/><stop offset="1" stop-color="#3df5ff" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="100" cy="120" rx="92" ry="92" fill="url(#halo)"/>
+    <path d="M48 240 Q50 150 100 150 Q150 150 152 240 Z" fill="url(#coat)" stroke="#7c87b8" stroke-width="2"/>
+    <path d="M100 150 L86 240 L114 240 Z" fill="#1b2350"/>
+    <circle cx="100" cy="168" r="3.4" fill="#3df5ff"/><circle cx="100" cy="182" r="3.4" fill="#b388ff"/>
+    <path d="M100 152 l-7 9 7 11 7-11 z" fill="#ff6ec7"/>
+    <rect x="92" y="132" width="16" height="22" rx="6" fill="#f0c9a8"/>
+    <circle cx="100" cy="100" r="40" fill="#f6d3b0"/>
+    <path d="M62 96 Q60 54 100 54 Q140 54 138 96 Q138 78 120 72 Q108 90 80 80 Q66 80 62 96Z" fill="#52607f"/>
+    <circle cx="60" cy="104" r="7" fill="#f6d3b0"/><circle cx="140" cy="104" r="7" fill="#f6d3b0"/>
+    <circle cx="84" cy="100" r="13" fill="none" stroke="#28406b" stroke-width="3"/><circle cx="116" cy="100" r="13" fill="none" stroke="#28406b" stroke-width="3"/>
+    <line x1="97" y1="100" x2="103" y2="100" stroke="#28406b" stroke-width="3"/>
+    <circle cx="84" cy="100" r="3.5" fill="#1b2350"/><circle cx="116" cy="100" r="3.5" fill="#1b2350"/>
+    <line x1="74" y1="83" x2="94" y2="85" stroke="#52607f" stroke-width="3" stroke-linecap="round"/><line x1="106" y1="85" x2="126" y2="83" stroke="#52607f" stroke-width="3" stroke-linecap="round"/>
+    <path d="M86 118 Q100 130 114 118" fill="none" stroke="#b9714f" stroke-width="3" stroke-linecap="round"/>
+    <path d="M72 112 Q100 142 128 112 Q126 128 100 134 Q74 128 72 112Z" fill="#52607f" opacity=".55"/>
+    <g class="arm"><rect x="112" y="150" width="14" height="48" rx="7" fill="url(#coat)" transform="rotate(18 119 150)"/>
+    <circle cx="150" cy="196" r="7" fill="#f6d3b0"/><rect x="150" y="150" width="5" height="52" rx="2.5" fill="#ffd84d" transform="rotate(22 152 176)"/><circle cx="168" cy="148" r="5" fill="#3df5ff"/></g>
+  </svg>`;
+}
+
+const INTRO=[
+ "¡Bienvenido a la mesa de final! Soy el "+PROF_NAME+". Veamos cuánto sabés de Ingeniería de Software.",
+ "Te voy a plantear situaciones y definiciones. En el final no alcanza con saber: hay que justificar.",
+ "Tranquilo. Pensá cada respuesta como si la estuvieras defendiendo frente al tribunal."];
+const OK_L=["¡Exacto!","¡Muy bien!","¡Correcto, así se justifica!","¡Perfecto!","¡Vas para aprobado!","¡Eso es!"];
+const NO_L=["Mmm, no es esa…","Cuidado con ese concepto.","Revisá la teoría, casi.","No exactamente.","Ojo, te confundiste."];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function prep(q){const ct=q.opts[q.correct];const s=shuffle(q.opts);return {...q,shuffledOpts:s,correctIdx:s.indexOf(ct)};}
+
+const STATE={mode:null,label:"",queue:[],idx:0,score:0,lives:3,maxLives:3,streak:0,bestStreak:0,answered:false,wrongList:[],marked:[],topicStats:{},total:0,skipped:0};
+
+/* ---------- HOME ---------- */
+function screenHome(){
+  STATE.mode=null;
+  app.innerHTML=`<div class="fade">
+    <div class="kicker">Ingeniería de Software I · UCP</div>
+    <h1 class="title">El Desafío del Profesor</h1>
+    <div class="prof-stage">${profSVG('talk')}
+      <div class="bubble"><span class="prof-name">${PROF_NAME}</span>${pick(INTRO)}</div></div>
+    <p class="subtitle">Quiz de opción múltiple para tu final teórico, con el contenido de tus apuntes. ${QUESTIONS.length} preguntas en 4 ejes, con casos de uso y diagramas. Elegí un modo:</p>
+    <div class="modes">
+      <button class="btn glass mode-card" onclick="startMesa()"><span class="mode-ico">🎓</span><span><b>Mesa de Final</b><small>15 preguntas al azar · 3 vidas ❤️ · presión real</small></span></button>
+      <button class="btn glass mode-card" onclick="startMaraton()"><span class="mode-ico">🏁</span><span><b>Maratón</b><small>Las ${QUESTIONS.length} preguntas, ordenadas por eje · sin límite de vidas</small></span></button>
+      <button class="btn glass mode-card" onclick="screenEjes()"><span class="mode-ico">🗂️</span><span><b>Repaso por Eje</b><small>Todas las preguntas de un eje completo</small></span></button>
+      <button class="btn glass mode-card" onclick="screenTopics()"><span class="mode-ico">📚</span><span><b>Repaso por Tema</b><small>Elegí un tema puntual · con buscador</small></span></button>
+      <button class="btn glass mode-card" onclick="startParcial()" style="border-color:rgba(192,139,255,.5)"><span class="mode-ico" style="background:rgba(192,139,255,.18)">📝</span><span><b>Preguntas del Parcial</b><small>Las ${PARCIAL.length} preguntas del Primer Parcial real (Comisión A)</small></span></button>
+    </div>
+    <div class="foot">📌 La opción correcta se reordena en cada pregunta (no siempre es A).<br>Profesor: ${PROF_NAME} · Material: tus apuntes de Ingeniería de Software I.</div>
+  </div>`;
+}
+
+/* ---------- REPASO POR EJE ---------- */
+function screenEjes(){
+  const cnt={I:0,II:0,III:0,IV:0};QUESTIONS.forEach(q=>cnt[q.eje]++);
+  let h=`<div class="fade"><div class="toolbar"><button class="btn glass sm" onclick="screenHome()">← Volver</button></div>
+    <h2 class="title" style="font-size:clamp(22px,5vw,32px)">Repaso por Eje</h2>
+    <p class="subtitle">Jugá todas las preguntas de un eje, ordenadas por tema.</p><div class="modes">`;
+  EJE_ORDER.forEach(e=>{
+    h+=`<button class="btn glass mode-card" onclick="startEje('${e}')"><span class="mode-ico">${EJES[e].ico}</span>
+      <span><b>Eje ${e} · ${EJES[e].name}</b><small>${cnt[e]} preguntas</small></span></button>`;
+  });
+  h+=`</div></div>`;app.innerHTML=h;
+}
+
+/* ---------- REPASO POR TEMA ---------- */
+function screenTopics(filter){
+  filter=(filter||"").toLowerCase();
+  const groups={I:[],II:[],III:[],IV:[]},seen={};
+  QUESTIONS.forEach(q=>{if(!seen[q.topic]){seen[q.topic]={eje:q.eje,topic:q.topic,emoji:q.emoji,count:0};groups[q.eje].push(seen[q.topic]);}seen[q.topic].count++;});
+  let h=`<div class="fade"><div class="toolbar"><button class="btn glass sm" onclick="screenHome()">← Volver</button>
+    <span class="spacer"></span><button class="btn glass sm" onclick="startMaraton()">🏁 Jugar todo</button></div>
+    <h2 class="title" style="font-size:clamp(22px,5vw,32px)">Repaso por Tema</h2>
+    <input class="search" id="topicSearch" placeholder="🔎 Buscar un tema (ej: casos de uso, DFD, Scrum)..." value="${filter}" oninput="screenTopics(this.value)" autofocus>`;
+  let any=false;
+  EJE_ORDER.forEach(e=>{
+    const list=groups[e].filter(t=>t.topic.toLowerCase().includes(filter));
+    if(!list.length)return;any=true;
+    h+=`<div class="eje-head" style="border-color:${EJES[e].color};color:${EJES[e].color}"><span>${EJES[e].ico} Eje ${e} · ${EJES[e].name}</span><span class="play" onclick="startEje('${e}')">▶ jugar eje</span></div><div class="topic-grid">`;
+    list.forEach(t=>{h+=`<button class="btn glass topic-btn" onclick="startTopic('${t.topic.replace(/'/g,"\\'")}')"><span>${t.emoji} ${t.topic}</span><span class="cnt">${t.count}</span></button>`;});
+    h+=`</div>`;
+  });
+  if(!any)h+=`<p class="subtitle" style="margin-top:20px">Sin resultados para «${filter}».</p>`;
+  h+=`</div>`;app.innerHTML=h;
+  const s=$("#topicSearch");if(s){const v=s.value;s.focus();s.setSelectionRange(v.length,v.length);}
+}
+
+/* ---------- INICIO DE PARTIDAS ---------- */
+function begin(list,mode,lives,label){
+  STATE.mode=mode;STATE.label=label||"";STATE.queue=list.map(prep);STATE.idx=0;STATE.score=0;
+  STATE.lives=lives;STATE.maxLives=lives;STATE.streak=0;STATE.bestStreak=0;STATE.answered=false;
+  STATE.wrongList=[];STATE.marked=[];STATE.topicStats={};STATE.total=list.length;STATE.skipped=0;
+  renderQuestion();
+}
+function startMesa(){begin(shuffle(QUESTIONS).slice(0,Math.min(15,QUESTIONS.length)),"mesa",3,"Mesa de Final");}
+function startMaraton(){const o=[...QUESTIONS].sort((a,b)=>EJE_ORDER.indexOf(a.eje)-EJE_ORDER.indexOf(b.eje));begin(o,"maraton",Infinity,"Maratón");}
+function startEje(e){const l=QUESTIONS.filter(q=>q.eje===e);begin(l,"eje",Infinity,"Eje "+e+" · "+EJES[e].name);}
+function startTopic(t){begin(QUESTIONS.filter(q=>q.topic===t),"topic",Infinity,t);}
+function startParcial(){begin([...PARCIAL],"parcial",Infinity,"Parcial 2024 · Comisión A");}
+function startRetry(){if(!STATE.wrongList.length)return screenHome();
+  const raw=STATE.wrongList.map(q=>({eje:q.eje,topic:q.topic,emoji:q.emoji,ctx:q.ctx,dia:q.dia,parcial:q.parcial,q:q.q,opts:q.opts,correct:q.correct,explain:q.explain}));
+  begin(raw,"retry",Infinity,"Reintento de errores");}
+function startMarked(){if(!STATE.marked.length)return screenHome();
+  const raw=STATE.marked.map(q=>({eje:q.eje,topic:q.topic,emoji:q.emoji,ctx:q.ctx,dia:q.dia,parcial:q.parcial,q:q.q,opts:q.opts,correct:q.correct,explain:q.explain}));
+  begin(raw,"marked",Infinity,"Marcadas para repasar");}
+
+/* ---------- CONFIRMACIÓN SALIR ---------- */
+function confirmExit(){
+  modalRoot.innerHTML=`<div class="modal-bg" onclick="if(event.target===this)closeModal()">
+    <div class="modal glass"><h3>¿Salir al menú?</h3>
+      <p class="subtitle">Vas por la pregunta ${STATE.idx+1} de ${STATE.total}. Se perderá el progreso de esta partida.</p>
+      <div class="next-row"><button class="btn glass" onclick="closeModal()">Seguir jugando</button>
+      <button class="btn primary" onclick="closeModal();screenHome()">Salir</button></div></div></div>`;
+}
+function closeModal(){modalRoot.innerHTML="";}
+
+/* ---------- RENDER PREGUNTA ---------- */
+function renderQuestion(){
+  const q=STATE.queue[STATE.idx];STATE.answered=false;
+  const isSit=!!q.ctx;const col=EJES[q.eje].color;
+  const hearts=STATE.lives===Infinity?"∞ vidas":"❤️".repeat(STATE.lives)+"🖤".repeat(Math.max(0,STATE.maxLives-STATE.lives));
+  const prog=Math.round(STATE.idx/STATE.total*100);
+  const isMarked=STATE.marked.some(m=>m.q===q.q);
+  const opts=q.shuffledOpts.map((o,i)=>`<div class="opt" data-i="${i}" onclick="answer(${i})"><span class="lk">${String.fromCharCode(65+i)}</span><span>${o}</span></div>`).join("");
+  app.innerHTML=`<div class="fade">
+    <div class="toolbar">
+      <button class="btn glass sm" onclick="confirmExit()">← Salir</button>
+      <span class="pill">${STATE.label}</span>
+      <span class="spacer"></span>
+      <button class="btn glass sm" onclick="skipQuestion()" title="Saltar esta pregunta">⏭️ Omitir</button>
+      <button class="btn glass sm" id="markBtn" onclick="toggleMark()">${isMarked?'🔖 Marcada':'🏷️ Marcar'}</button>
+    </div>
+    <div class="hud">
+      <span class="pill">⭐ ${STATE.score}</span>
+      <span class="pill hearts">${hearts}</span>
+      ${STATE.streak>1?`<span class="pill combo">🔥 x${STATE.streak}</span>`:``}
+      <span class="pill">${STATE.idx+1}/${STATE.total}</span>
+      <span class="progress"><i style="width:${prog}%"></i></span>
+    </div>
+    <div class="qcard glass">
+      ${q.parcial?`<span class="qtag par">📝 Pregunta de parcial</span>`:`<span class="qtag ${isSit?'sit':'teo'}">${isSit?'🧩 Situación':'📖 Teoría'}</span>`}
+      <div class="topicline"><span class="dot" style="background:${col}"></span>Eje ${q.eje} · ${EJES[q.eje].name} — <b>${q.emoji} ${q.topic}</b></div>
+      <div class="prof-stage" style="margin-top:0">${profSVG('talk')}
+        <div class="bubble"><span class="prof-name">${PROF_NAME} pregunta:</span>
+          ${isSit?`<div class="ctx">${q.ctx}</div>`:``}
+          <div class="qtext">${q.q}</div></div></div>
+      ${q.dia?`<div class="diagram">${diagramSVG(q.dia)}</div>`:``}
+      <div class="opts" id="opts">${opts}</div>
+      <div class="explain" id="explain"></div>
+      <div class="next-row" id="nextRow"></div>
+    </div></div>`;
+}
+
+function toggleMark(){
+  const q=STATE.queue[STATE.idx];const i=STATE.marked.findIndex(m=>m.q===q.q);
+  if(i>=0)STATE.marked.splice(i,1);else STATE.marked.push(q);
+  const b=$("#markBtn");if(b)b.innerHTML=i>=0?'🏷️ Marcar':'🔖 Marcada';
+}
+
+/* ---------- RESPONDER ---------- */
+function answer(i){
+  if(STATE.answered)return;STATE.answered=true;
+  const q=STATE.queue[STATE.idx];const correct=i===q.correctIdx;
+  document.querySelectorAll("#opts .opt").forEach((el,k)=>{el.classList.add("disabled");
+    if(k===q.correctIdx)el.classList.add("correct");else if(k===i)el.classList.add("wrong");});
+  const t=q.topic;if(!STATE.topicStats[t])STATE.topicStats[t]={ok:0,total:0,eje:q.eje};STATE.topicStats[t].total++;
+  const exp=$("#explain");
+  if(correct){
+    STATE.streak++;STATE.bestStreak=Math.max(STATE.bestStreak,STATE.streak);
+    const bonus=STATE.streak>=3?50:(STATE.streak>=2?25:0);const g=100+bonus;STATE.score+=g;STATE.topicStats[t].ok++;
+    confettiBurst();
+    exp.className="explain show";
+    exp.innerHTML=`<div class="verdict" style="color:var(--good)">✅ ${pick(OK_L)} +${g} ${bonus?`<span class="combo">(bonus racha +${bonus})</span>`:``}</div><b>Justificación:</b> ${q.explain}`;
+  }else{
+    STATE.streak=0;if(STATE.lives!==Infinity)STATE.lives--;STATE.wrongList.push(q);
+    const c=$(".qcard");if(c){c.classList.add("shake");setTimeout(()=>c.classList.remove("shake"),500);}
+    exp.className="explain bad show";
+    exp.innerHTML=`<div class="verdict" style="color:var(--bad)">❌ ${pick(NO_L)}</div><b>Justificación:</b> ${q.explain}`;
+  }
+  if(STATE.lives!==Infinity&&STATE.lives<=0){$("#nextRow").innerHTML=`<button class="btn primary" onclick="screenResult(true)">Ver resultado →</button>`;return;}
+  const last=STATE.idx>=STATE.total-1;
+  $("#nextRow").innerHTML=last?`<button class="btn primary" onclick="screenResult(false)">Ver resultado →</button>`
+    :`<button class="btn primary" onclick="nextQuestion()">Siguiente →</button>`;
+}
+function skipQuestion(){
+  if(STATE.answered)return nextQuestion();
+  STATE.skipped++;const q=STATE.queue[STATE.idx];const t=q.topic;
+  if(!STATE.topicStats[t])STATE.topicStats[t]={ok:0,total:0,eje:q.eje};STATE.topicStats[t].total++;
+  STATE.wrongList.push(q);STATE.streak=0;nextQuestion();
+}
+function nextQuestion(){STATE.idx++;if(STATE.idx>=STATE.total)return screenResult(false);renderQuestion();}
+
+/* ---------- RESULTADO ---------- */
+function screenResult(gameOver){
+  const ans=Object.values(STATE.topicStats).reduce((s,t)=>s+t.total,0)||1;
+  const ok=Object.values(STATE.topicStats).reduce((s,t)=>s+t.ok,0);
+  const grade=ok/ans*10;const g=grade.toFixed(1);
+  let emoji,msg,line;
+  if(grade>=9){emoji="🏆";msg="¡Sobresaliente!";line="Estás listo para rendir. Dominás la materia.";}
+  else if(grade>=7){emoji="🎉";msg="¡Aprobado con ganas!";line="Muy bien. Repasá lo que fallaste y quedás impecable.";}
+  else if(grade>=6){emoji="✅";msg="Aprobado justo";line="Aprobás, pero conviene reforzar varios temas.";}
+  else if(grade>=4){emoji="📚";msg="Casi… a estudiar";line="Te falta afianzar conceptos. Usá el repaso por tema.";}
+  else{emoji="💪";msg="A darle de nuevo";line="Es para aprender. Volvé a los apuntes y reintentá.";}
+  const agg={I:{ok:0,t:0},II:{ok:0,t:0},III:{ok:0,t:0},IV:{ok:0,t:0}};
+  Object.values(STATE.topicStats).forEach(s=>{agg[s.eje].ok+=s.ok;agg[s.eje].t+=s.total;});
+  const bd=EJE_ORDER.filter(e=>agg[e].t>0).map(e=>{const p=Math.round(agg[e].ok/agg[e].t*100);
+    return `<div class="bd-row"><span class="nm" style="color:${EJES[e].color}">${EJES[e].ico} Eje ${e}</span><span class="bd-bar"><i style="width:${p}%"></i></span><span class="sc">${agg[e].ok}/${agg[e].t}</span></div>`;}).join("");
+  const weak=Object.entries(STATE.topicStats).filter(([k,s])=>s.ok<s.total).map(([k,s])=>`<span class="chip">${k} (${s.ok}/${s.total})</span>`);
+  if(grade>=6)confettiBurst(true);
+  app.innerHTML=`<div class="fade center">
+    <div class="prof-stage" style="justify-content:center">${profSVG('')}
+      <div class="bubble" style="text-align:left;max-width:480px"><span class="prof-name">${PROF_NAME}</span>${line}</div></div>
+    <div class="glass" style="padding:24px;margin-top:14px">
+      <div class="badge-emoji">${emoji}</div>
+      <div style="font-weight:900;font-size:20px;margin:4px 0">${msg}</div>
+      <div class="subtitle" style="margin-top:0">${STATE.label}</div>
+      ${gameOver?`<div style="color:var(--bad);font-weight:700;font-size:13px;margin:6px 0">Te quedaste sin vidas ❤️</div>`:``}
+      <div class="result-num">${g}<span style="font-size:.4em;color:var(--muted)">/10</span></div>
+      <div class="subtitle">Aciertos: <b style="color:var(--good)">${ok}</b> de ${ans} · ⭐ ${STATE.score} · Mejor racha 🔥 x${STATE.bestStreak}${STATE.skipped?` · Omitidas: ${STATE.skipped}`:``}</div>
+      <div style="margin-top:18px;text-align:left"><div style="font-weight:800;margin-bottom:6px">Desglose por eje</div>${bd}</div>
+      ${weak.length?`<div style="margin-top:18px;text-align:left"><div style="font-weight:800;margin-bottom:6px">📌 Temas para reforzar</div><div>${weak.join("")}</div></div>`:`<div style="margin-top:16px;color:var(--good);font-weight:700">¡Sin errores! 🌟</div>`}
+    </div>
+    <div class="modes" style="margin-top:18px">
+      ${STATE.wrongList.length?`<button class="btn primary" onclick="startRetry()">🔁 Reintentar los que fallé (${STATE.wrongList.length})</button>`:``}
+      ${STATE.marked.length?`<button class="btn glass" onclick="startMarked()">🔖 Jugar marcadas (${STATE.marked.length})</button>`:``}
+      <button class="btn glass" onclick="restartSame()">↻ Jugar de nuevo este modo</button>
+      <button class="btn glass" onclick="screenHome()">🏠 Volver al inicio</button>
+    </div></div>`;
+}
+function restartSame(){
+  if(STATE.mode==="mesa")startMesa();
+  else if(STATE.mode==="maraton")startMaraton();
+  else if(STATE.mode==="parcial")startParcial();
+  else if(STATE.mode==="eje"&&STATE.queue[0])startEje(STATE.queue[0].eje);
+  else if(STATE.mode==="topic"&&STATE.queue[0])startTopic(STATE.queue[0].topic);
+  else screenHome();
+}
+
+/* ---------- CONFETI ---------- */
+const cv=$("#confetti"),cx=cv.getContext("2d");let parts=[],raf=null;
+function sizeCanvas(){cv.width=innerWidth;cv.height=innerHeight;}sizeCanvas();addEventListener("resize",sizeCanvas);
+function confettiBurst(big){const n=big?160:70;const cols=["#3df5ff","#b388ff","#27e8a7","#ffd84d","#ff6ec7","#ff5d73"];
+  for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*0.3,vx:(Math.random()-.5)*9,vy:Math.random()*-9-3,g:0.22+Math.random()*0.1,s:5+Math.random()*7,c:cols[i%cols.length],rot:Math.random()*6,vr:(Math.random()-.5)*0.4,life:90+Math.random()*40});
+  if(!raf)loop();}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.life--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;cx.globalAlpha=Math.max(0,p.life/60);cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.6);cx.restore();});
+  parts=parts.filter(p=>p.life>0&&p.y<cv.height+40);if(parts.length)raf=requestAnimationFrame(loop);else{cx.clearRect(0,0,cv.width,cv.height);raf=null;}}
+
+screenHome();
+</script>
+</body>
+</html>
