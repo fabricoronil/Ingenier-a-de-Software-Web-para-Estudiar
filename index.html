@@ -165,9 +165,9 @@ const QUESTIONS = [
  q:"¿Qué es la Ingeniería de Software y por qué surgió?",
  opts:[
   "Una disciplina de ingeniería que abarca todos los aspectos de la producción de software con un enfoque sistemático y disciplinado; surgió por la «crisis del software».",
-  "El arte de programar rápido sin planificación ni documentación.",
-  "Una rama del hardware dedicada a fabricar microprocesadores.",
-  "Un lenguaje de programación orientado a objetos."],
+  "El arte de programar lo más rápido posible, sin planificación ni documentación, confiando en la habilidad individual de cada programador para resolver.",
+  "Una rama de la ingeniería del hardware dedicada exclusivamente a diseñar y fabricar los microprocesadores y circuitos integrados de las computadoras.",
+  "Un lenguaje de programación orientado a objetos, creado especialmente para construir aplicaciones empresariales de gran escala y alto rendimiento."],
  correct:0,
  explain:"Es la disciplina que aplica un enfoque sistemático, disciplinado y cuantificable al desarrollo, operación y mantenimiento del software. Surgió por la crisis del software: la programación artesanal generaba sistemas caros, tardíos y poco confiables."},
 
@@ -175,9 +175,9 @@ const QUESTIONS = [
  q:"Según Pressman, la Ingeniería de Software es una «tecnología en capas». ¿Cuáles son, desde la base?",
  opts:[
   "Enfoque de calidad (base), proceso, métodos y herramientas.",
-  "Hardware, software, firmware y red.",
-  "Análisis, diseño, codificación y pruebas.",
-  "Cascada, incremental, espiral y ágil."],
+  "Hardware, software de base, firmware y red de comunicaciones.",
+  "Análisis, diseño del sistema, codificación y pruebas finales.",
+  "Modelo cascada, incremental, espiral y desarrollo ágil."],
  correct:0,
  explain:"Pressman describe la IS como tecnología en capas apoyada en un enfoque de calidad (la base), sobre el que se asientan el proceso, los métodos y las herramientas."},
 
@@ -185,9 +185,9 @@ const QUESTIONS = [
  q:"¿Cuál de estas afirmaciones describe correctamente al software?",
  opts:[
   "Es lógico (no físico), no se desgasta pero se deteriora con los cambios, se desarrolla (no se fabrica) y gran parte es a medida.",
-  "Se fabrica en serie en una línea de montaje, igual que las piezas mecánicas.",
-  "Se desgasta físicamente con el uso y hay que reemplazarlo por óxido.",
-  "Una vez escrito no puede modificarse de ninguna manera."],
+  "Se fabrica en serie sobre una línea de montaje, igual que las piezas mecánicas, y cada copia tiene un costo de producción elevado.",
+  "Se desgasta físicamente con el uso continuo y, con el tiempo, hay que reemplazar sus componentes deteriorados por el óxido y la fatiga.",
+  "Una vez que se escribe y se entrega, ya no puede modificarse de ninguna manera ni adaptarse a las nuevas necesidades del usuario."],
  correct:0,
  explain:"El software es un conjunto de programas, datos y documentación. Es lógico, no se desgasta físicamente (pero se deteriora con los cambios mal gestionados), se desarrolla en lugar de fabricarse y gran parte se construye a medida."},
 
@@ -195,9 +195,9 @@ const QUESTIONS = [
  q:"¿Qué es un sistema y qué propiedades tiene?",
  opts:[
   "Un conjunto de elementos interrelacionados con un objetivo común (entradas, proceso, salidas, retroalimentación, frontera, entorno); propiedades: sinergia, jerarquía, homeostasis y equifinalidad.",
-  "Únicamente la base de datos de una organización.",
-  "Un solo programa que funciona de forma aislada, sin entorno.",
-  "El cableado y los servidores físicos, sin las personas."],
+  "Únicamente la base de datos central de una organización, junto con las consultas, los reportes y los formularios que se generan a partir de la información almacenada en ella.",
+  "Un único programa que funciona de forma totalmente aislada, sin entradas ni salidas, sin entorno ni frontera, y sin relacionarse con ningún otro elemento externo.",
+  "Solo el conjunto de cableado, servidores y equipamiento físico de la empresa, dejando de lado a las personas, los procesos y la información que manejan a diario."],
  correct:0,
  explain:"Un sistema reúne elementos interrelacionados con un objetivo común (entradas, proceso, salidas, retroalimentación, frontera y entorno). Sus propiedades clásicas son sinergia, jerarquía, homeostasis y equifinalidad."},
 
@@ -205,9 +205,9 @@ const QUESTIONS = [
  q:"¿Qué es un stakeholder (interesado)?",
  opts:[
   "Toda persona afectada o involucrada en el sistema: cliente, usuario, gerente, equipo, entes reguladores, etc.",
-  "Solamente el programador que escribe el código.",
-  "Únicamente el dueño de la empresa que paga el proyecto.",
-  "El proveedor de hardware exclusivamente."],
+  "Solamente el programador que escribe el código fuente del sistema y se encarga de corregir los errores que aparecen.",
+  "Únicamente el dueño de la empresa que paga el proyecto y firma el contrato con la fábrica de software contratada.",
+  "El proveedor de hardware exclusivamente, es decir, la empresa que vende los servidores y equipos donde correrá el sistema."],
  correct:0,
  explain:"Un stakeholder es cualquier interesado o afectado por el sistema: clientes, usuarios, gerentes, el equipo de desarrollo e incluso entes reguladores (p. ej. AFIP si el software factura)."},
 
@@ -215,9 +215,9 @@ const QUESTIONS = [
  q:"¿Cuáles son las actividades MARCO del proceso de software?",
  opts:[
   "Comunicación, planeación, modelado, construcción y despliegue.",
-  "Riesgos, calidad, configuración, mediciones y cambios.",
-  "Inicio, elaboración, construcción y transición.",
-  "Análisis, diseño, programación, prueba y entrega."],
+  "Gestión de riesgos, aseguramiento de calidad, configuración, mediciones y cambios.",
+  "Inicio del proyecto, elaboración, construcción, transición y cierre.",
+  "Análisis, diseño, programación, prueba, entrega y soporte."],
  correct:0,
  explain:"El proceso de software es el marco de actividades para construirlo. Las actividades MARCO son: comunicación, planeación, modelado, construcción y despliegue. Las sombrilla (riesgos, calidad, configuración, cambios) atraviesan todo el proceso."},
 
@@ -226,9 +226,9 @@ const QUESTIONS = [
  q:"¿Qué distinción está marcando?",
  opts:[
   "Actividades marco (etapas principales) frente a actividades sombrilla (transversales a todo el proceso).",
-  "Requerimientos funcionales frente a no funcionales.",
-  "Verificación frente a validación.",
-  "Modelo predictivo frente a modelo adaptativo."],
+  "Requerimientos funcionales (lo que hace el sistema) frente a requerimientos no funcionales (atributos de calidad).",
+  "Verificación (construir bien según la especificación) frente a validación (construir el producto que el cliente necesita).",
+  "Modelo de proceso predictivo (todo planificado de inicio) frente a modelo adaptativo (ágil e iterativo)."],
  correct:0,
  explain:"Las actividades marco son las etapas principales del proceso; las sombrilla (transversales) lo acompañan de punta a punta: gestión de riesgos, aseguramiento de calidad, gestión de configuración, mediciones y control de cambios."},
 
@@ -236,9 +236,9 @@ const QUESTIONS = [
  q:"¿Cuál es la diferencia entre ciclo de vida, proceso y modelo de proceso?",
  opts:[
   "Ciclo de vida = etapas del software; proceso = actividades para producirlo; modelo = forma concreta de ordenar esas etapas (cascada, incremental…).",
-  "Son tres nombres distintos para exactamente lo mismo.",
-  "Ciclo de vida es el código; proceso es el diseño; modelo es la base de datos.",
-  "Ciclo de vida lo define el cliente; proceso, el gerente; modelo, el programador."],
+  "Son simplemente tres nombres distintos que se usan para referirse exactamente al mismo concepto dentro de la ingeniería de software.",
+  "Ciclo de vida es el código fuente del programa; proceso es el diseño de la interfaz; y modelo es la base de datos del sistema.",
+  "Ciclo de vida lo define el cliente; el proceso lo define el gerente del proyecto; y el modelo lo elige libremente cada programador."],
  correct:0,
  explain:"El ciclo de vida son las etapas por las que pasa el software (de la concepción al retiro); el proceso es el conjunto de actividades para producirlo; el modelo de proceso es la manera concreta de ordenar esas etapas (cascada, incremental, espiral, etc.)."},
 
@@ -266,9 +266,9 @@ const QUESTIONS = [
  q:"¿Qué busca el mantenimiento ADAPTATIVO?",
  opts:[
   "Adaptar el software a un nuevo entorno: hardware, sistema operativo, normativa o tecnología.",
-  "Corregir errores detectados durante el uso.",
-  "Agregar mejoras o nuevas funciones pedidas por el usuario.",
-  "Hacer reingeniería preventiva para evitar fallos futuros."],
+  "Corregir los errores y defectos que se detectan durante el uso cotidiano del sistema.",
+  "Agregar mejoras o nuevas funcionalidades que el usuario pide una vez que el sistema está en uso.",
+  "Hacer reingeniería preventiva del código para anticiparse a posibles fallos futuros."],
  correct:0,
  explain:"El mantenimiento adaptativo modifica el software para que siga funcionando ante cambios del entorno: nuevo hardware, sistema operativo, normativa legal o tecnología."},
 
@@ -276,9 +276,9 @@ const QUESTIONS = [
  q:"¿En qué consiste el mantenimiento PERFECTIVO?",
  opts:[
   "Agregar mejoras o nuevas funcionalidades, o mejorar el rendimiento, a pedido del usuario.",
-  "Corregir errores que provocan fallas.",
-  "Adaptar el sistema a un nuevo sistema operativo.",
-  "Reescribir código viejo de forma preventiva."],
+  "Corregir los errores y defectos que provocan fallas en el sistema cuando ya está en uso.",
+  "Adaptar el sistema a un nuevo sistema operativo, hardware o normativa legal del entorno.",
+  "Reescribir de forma preventiva el código viejo para anticiparse a posibles fallos futuros."],
  correct:0,
  explain:"El mantenimiento perfectivo incorpora mejoras y nuevas funciones, u optimiza el rendimiento, según lo que pide el usuario una vez que el sistema está en uso."},
 
@@ -286,9 +286,9 @@ const QUESTIONS = [
  q:"¿Qué es el mantenimiento PREVENTIVO (o reingeniería)?",
  opts:[
   "Modificar el software para anticiparse a problemas futuros y facilitar su mantenibilidad, antes de que ocurran fallas.",
-  "Corregir un error ya reportado por el usuario.",
-  "Adaptar el sistema a una nueva ley.",
-  "Agregar una función nueva pedida por el cliente."],
+  "Corregir un error que ya fue reportado por el usuario y que provoca una falla concreta en el sistema en uso.",
+  "Adaptar el sistema a una nueva ley, normativa o a un cambio del entorno tecnológico en el que opera actualmente.",
+  "Agregar una función nueva o una mejora de rendimiento pedida expresamente por el cliente o el usuario final."],
  correct:0,
  explain:"El mantenimiento preventivo (reingeniería) interviene el software de forma anticipada para evitar fallas futuras y mejorar su mantenibilidad, sin que haya un error reportado. El mantenimiento suele ser la etapa más costosa."},
 
@@ -296,9 +296,9 @@ const QUESTIONS = [
  q:"¿Cuáles son las 4 P de la gestión de proyectos de software?",
  opts:[
   "Personal (la más importante), Producto, Proceso y Proyecto.",
-  "Planificación, Presupuesto, Pruebas y Producción.",
-  "Personas, Plata, Plazos y Papeles.",
-  "Producto, Programación, Prototipo y Plan."],
+  "Planificación, Presupuesto, Pruebas y Producción final.",
+  "Personas, Plata, Plazos, Papeles y Procedimientos.",
+  "Producto, Programación, Prototipo y Plan general."],
  correct:0,
  explain:"Las 4 P de Pressman son: Personal (lo más importante), Producto, Proceso y Proyecto. El factor humano es el más determinante del éxito."},
 
@@ -306,9 +306,9 @@ const QUESTIONS = [
  q:"¿Qué es la restricción triple en la gestión de proyectos?",
  opts:[
   "El equilibrio entre alcance, tiempo y costo (con la calidad en el centro): tocar uno afecta a los demás.",
-  "El equilibrio entre análisis, diseño y codificación.",
-  "La suma de requerimientos funcionales, no funcionales y de dominio.",
-  "La relación entre cliente, usuario y desarrollador."],
+  "El equilibrio entre las etapas de análisis, diseño y codificación del sistema que se va a desarrollar.",
+  "La suma de los requerimientos funcionales, los no funcionales y los de dominio del sistema a construir.",
+  "La relación de comunicación entre el cliente, el usuario final y el equipo de desarrollo del proyecto."],
  correct:0,
  explain:"La restricción triple (o triángulo de hierro) vincula alcance, tiempo y costo, con la calidad en el centro: modificar uno de los tres impacta inevitablemente en los otros."},
 
@@ -317,9 +317,9 @@ const QUESTIONS = [
  q:"¿Qué principio explica lo ocurrido?",
  opts:[
   "La ley de Brooks: agregar más programadores a un proyecto atrasado lo atrasa todavía más (por comunicación y curva de aprendizaje).",
-  "La ley de Moore sobre la duplicación de transistores.",
-  "El principio de Pareto (80/20).",
-  "La restricción triple de alcance, tiempo y costo."],
+  "La ley de Moore, que describe cómo la cantidad de transistores de un chip se duplica aproximadamente cada dos años.",
+  "El principio de Pareto (regla del 80/20), que indica que el 80% de los efectos provienen del 20% de las causas.",
+  "La restricción triple, que vincula el alcance, el tiempo y el costo con la calidad del proyecto en el centro."],
  correct:0,
  explain:"La ley de Brooks advierte que sumar personal a un proyecto que ya está atrasado lo retrasa aún más, por el costo de comunicación entre más personas y la curva de aprendizaje de los recién llegados."},
 
@@ -327,9 +327,9 @@ const QUESTIONS = [
  q:"Según Sommerville, ¿cuáles son atributos de un buen software?",
  opts:[
   "Mantenibilidad, confiabilidad/seguridad, eficiencia y usabilidad/aceptabilidad.",
-  "Rapidez de compilación, cantidad de líneas y color de la interfaz.",
-  "Precio bajo, marketing y soporte telefónico.",
-  "Uso de un único lenguaje y de una sola base de datos."],
+  "Rapidez de compilación, cantidad de líneas de código y el color elegido para la interfaz.",
+  "Precio bajo de venta, una buena campaña de marketing y soporte telefónico permanente.",
+  "Uso de un único lenguaje de programación y de una sola base de datos relacional central."],
  correct:0,
  explain:"Sommerville señala como atributos esenciales: mantenibilidad (fácil de evolucionar), confiabilidad y seguridad, eficiencia (buen uso de recursos) y usabilidad/aceptabilidad."},
 
@@ -337,9 +337,9 @@ const QUESTIONS = [
  q:"¿Qué caracteriza al modelo en cascada y cuándo conviene?",
  opts:[
   "Es lineal y secuencial (cada fase se completa antes de la siguiente) y entrega al final; conviene con requisitos estables y conocidos.",
-  "Entrega por incrementos funcionales sucesivos; conviene cuando se quiere valor temprano.",
-  "Es iterativo guiado por riesgos; conviene en sistemas sin precedentes.",
-  "Es evolutivo con prototipos; conviene cuando los requisitos son confusos."],
+  "Entrega el sistema por incrementos funcionales sucesivos y conviene cuando se busca dar valor temprano al cliente.",
+  "Es iterativo y está guiado por el análisis de riesgos; conviene en sistemas sin precedentes o de muy alto riesgo.",
+  "Es evolutivo y se basa en prototipos sucesivos; conviene cuando los requisitos son confusos o poco claros."],
  correct:0,
  explain:"La cascada es secuencial: Requisitos → Diseño → Codificación → Pruebas → Mantenimiento, completando cada fase antes de la siguiente y entregando al final. Es rígida ante cambios, por eso conviene solo cuando los requisitos son estables y conocidos."},
 
@@ -347,9 +347,9 @@ const QUESTIONS = [
  q:"¿Qué propone el modelo incremental?",
  opts:[
   "Entregar el software por incrementos funcionales sucesivos, con feedback y valor temprano para el cliente.",
-  "Entregar todo el sistema de una sola vez al final.",
-  "Basar el desarrollo exclusivamente en el análisis de riesgos.",
-  "Definir y congelar todos los requisitos antes de empezar."],
+  "Entregar todo el sistema completo de una sola vez recién al final, sin ninguna versión intermedia.",
+  "Basar todo el desarrollo exclusivamente en el análisis de riesgos en cada vuelta iterativa del proceso.",
+  "Definir y congelar absolutamente todos los requisitos al inicio, antes de empezar a construir el sistema."],
  correct:0,
  explain:"El incremental construye y entrega el sistema por incrementos funcionales sucesivos: el cliente recibe partes operativas de forma temprana y da feedback, sin esperar al final como en la cascada."},
 
@@ -357,9 +357,9 @@ const QUESTIONS = [
  q:"¿Cuál es la diferencia central entre el modelo en cascada y el incremental?",
  opts:[
   "La cascada es secuencial y entrega todo al final (rígida ante cambios); la incremental entrega por incrementos funcionales con feedback y valor temprano.",
-  "Son lo mismo, solo cambia el nombre.",
-  "La incremental no permite ningún cambio y la cascada sí.",
-  "La cascada usa objetos y la incremental usa funciones."],
+  "En realidad son exactamente el mismo modelo y solo cambia el nombre con el que cada autor o empresa decide llamarlo.",
+  "La incremental no permite realizar ningún cambio una vez iniciada, mientras que la cascada sí admite cambios en cualquier fase.",
+  "La cascada usa el paradigma orientado a objetos, mientras que la incremental se basa exclusivamente en el paradigma estructurado."],
  correct:0,
  explain:"Cascada: secuencial, entrega final, rígida ante cambios. Incremental: entregas funcionales sucesivas, con retroalimentación y valor temprano que reduce el riesgo."},
 
@@ -368,9 +368,9 @@ const QUESTIONS = [
  q:"¿Qué modelo de proceso conviene?",
  opts:[
   "El modelo espiral: iterativo guiado por el análisis de riesgos, apropiado para sistemas sin precedentes o de alto riesgo.",
-  "El modelo en cascada, porque conviene a requisitos estables.",
-  "El modelo incremental, porque entrega valor temprano.",
-  "El modelo por prototipos, porque solo sirve para interfaces."],
+  "El modelo en cascada, porque es secuencial y conviene cuando los requisitos son estables y se conocen bien desde el inicio.",
+  "El modelo incremental, porque entrega valor temprano al cliente mediante incrementos funcionales sucesivos del sistema.",
+  "El modelo por prototipos, porque construir maquetas descartables solo sirve para diseñar las interfaces de usuario."],
  correct:0,
  explain:"El espiral es iterativo y está impulsado por el análisis de riesgos: en cada vuelta identifica y mitiga riesgos. Es ideal para sistemas sin precedentes o de alto riesgo, donde los requisitos y peligros aún no se conocen."},
 
@@ -378,9 +378,9 @@ const QUESTIONS = [
  q:"¿Cuándo conviene el modelo por prototipos (evolutivo)?",
  opts:[
   "Cuando los requisitos son confusos: se construye una versión preliminar para clarificarlos y obtener feedback temprano del usuario.",
-  "Cuando los requisitos están perfectamente definidos y son estables.",
-  "Cuando se quiere entregar todo el sistema al final sin versiones intermedias.",
-  "Cuando no se desea ninguna participación del usuario."],
+  "Cuando los requisitos están perfectamente definidos, son completamente estables y no se espera ningún cambio durante el proyecto.",
+  "Cuando se busca entregar todo el sistema completo recién al final del proyecto, sin ninguna versión intermedia previa.",
+  "Cuando no se desea ninguna participación del usuario y se prefiere que el equipo trabaje aislado hasta la entrega final."],
  correct:0,
  explain:"El prototipado es evolutivo y conviene cuando los requisitos son confusos: se hace un prototipo (versión preliminar) que el usuario «siente» y comenta, clarificando requisitos y obteniendo feedback temprano."},
 
@@ -388,9 +388,9 @@ const QUESTIONS = [
  q:"¿Qué aporta el modelo en V frente a la cascada?",
  opts:[
   "Asocia cada fase de desarrollo con su fase de prueba (requisitos↔aceptación, diseño↔integración, código↔unitarias), enfatizando la verificación y validación.",
-  "Elimina por completo las pruebas para acelerar la entrega.",
-  "Permite cambiar los requisitos en cualquier momento sin costo.",
-  "Reemplaza el diseño por prototipos descartables."],
+  "Elimina por completo la etapa de pruebas del proceso para acelerar al máximo la entrega final, confiando solo en la revisión del programador.",
+  "Permite cambiar los requisitos en cualquier momento y sin ningún costo adicional, ya que es un modelo totalmente flexible y adaptativo al cambio.",
+  "Reemplaza por completo la etapa de diseño del sistema por la construcción de prototipos descartables que el usuario prueba y luego comenta."],
  correct:0,
  explain:"El modelo en V mantiene la secuencia de la cascada pero asocia cada fase de desarrollo con su nivel de prueba: requisitos↔aceptación, diseño del sistema↔integración, codificación↔unitarias, reforzando la verificación y validación (V&V)."},
 
@@ -409,9 +409,9 @@ const QUESTIONS = [
  q:"¿Qué tipo de modelo de proceso conviene y por qué?",
  opts:[
   "Un enfoque adaptativo/ágil (ej. Scrum): entregas iterativas, incorpora el cambio con bajo costo y aprovecha la participación del cliente.",
-  "Un modelo predictivo como la cascada, porque exige requisitos estables desde el inicio.",
-  "El modelo en V, porque el cliente recién valida al final.",
-  "Ningún modelo: conviene programar sin proceso."],
+  "Un modelo predictivo como la cascada, porque planifica todo de entrada y exige requisitos estables y bien definidos desde el inicio.",
+  "El modelo en V, porque asocia cada fase con su prueba y el cliente recién valida el sistema completo al final del proceso.",
+  "Ningún modelo en particular: en una startup conviene programar directamente, sin seguir ningún proceso definido de antemano."],
  correct:0,
  explain:"Los modelos predictivos (cascada) planifican todo de entrada y sirven con requisitos estables. Los adaptativos/ágiles (Scrum) entregan en iteraciones cortas y abrazan el cambio: ideales para una startup con requisitos volátiles y cliente involucrado."},
 
@@ -419,9 +419,9 @@ const QUESTIONS = [
  q:"Respecto de BPMN, ¿qué organización lo mantiene y qué hace una compuerta paralela (AND)?",
  opts:[
   "Lo mantiene la OMG; una compuerta paralela (AND) activa todos los caminos al mismo tiempo.",
-  "Lo mantiene la IEEE; la compuerta paralela elige un solo camino.",
-  "Lo mantiene Microsoft; la compuerta paralela detiene el proceso.",
-  "Lo mantiene la ISO; la compuerta paralela es lo mismo que una exclusiva."],
+  "Lo mantiene la IEEE; una compuerta paralela elige un único camino según la condición que se evalúa.",
+  "Lo mantiene Microsoft; una compuerta paralela detiene el proceso hasta que llega una señal externa.",
+  "Lo mantiene la ISO; una compuerta paralela hace exactamente lo mismo que una compuerta exclusiva (XOR)."],
  correct:0,
  explain:"BPMN (Business Process Model and Notation) lo mantiene la OMG. Una compuerta paralela (AND) activa todos los caminos simultáneamente; la exclusiva (XOR), en cambio, toma uno solo según la condición."},
 
@@ -430,9 +430,9 @@ const QUESTIONS = [
  q:"¿Qué es la Ingeniería de Requerimientos?",
  opts:[
   "El proceso de descubrir, analizar, documentar, validar y gestionar los requerimientos del sistema.",
-  "La etapa de escribir el código fuente del sistema.",
-  "El proceso de comprar el hardware del proyecto.",
-  "La instalación del sistema en producción."],
+  "La etapa de escribir y depurar el código fuente del sistema ya diseñado por el equipo de desarrollo.",
+  "El proceso de comprar y configurar el hardware y los servidores necesarios para el proyecto.",
+  "La instalación y puesta en marcha del sistema terminado en el entorno de producción del cliente."],
  correct:0,
  explain:"La Ingeniería de Requerimientos abarca descubrir (elicitar), analizar, documentar, validar y gestionar lo que el sistema debe hacer. Es la base de todo el desarrollo posterior."},
 
@@ -440,9 +440,9 @@ const QUESTIONS = [
  q:"¿Qué es un requerimiento y qué tipos hay?",
  opts:[
   "La descripción de un servicio que debe ofrecer el sistema o de una restricción que debe cumplir; tipos: funcionales, no funcionales y de dominio (también de usuario y de sistema).",
-  "Un error encontrado durante las pruebas del sistema.",
-  "El nombre del lenguaje de programación elegido.",
-  "El cronograma de entregas del proyecto."],
+  "Un error o defecto que se encuentra durante las pruebas del sistema y que debe registrarse en una planilla para corregirlo antes de la entrega final.",
+  "El nombre del lenguaje de programación y de la base de datos que el equipo de desarrollo eligió para construir el sistema antes de empezar a codificarlo.",
+  "El cronograma detallado de entregas del proyecto, con las fechas, los hitos y los responsables asignados a cada una de las tareas planificadas."],
  correct:0,
  explain:"Un requerimiento describe un servicio que el sistema debe ofrecer o una restricción que debe cumplir. Se clasifican en funcionales (qué hace), no funcionales (calidad/restricciones) y de dominio; y por nivel, en de usuario y de sistema."},
 
@@ -450,9 +450,9 @@ const QUESTIONS = [
  q:"¿Qué es un requerimiento FUNCIONAL?",
  opts:[
   "Describe QUÉ hace el sistema: una función o servicio concreto (p. ej. «emitir factura»).",
-  "Una restricción de calidad como el rendimiento o la seguridad.",
-  "Una característica del hardware sobre el que corre.",
-  "El presupuesto del proyecto."],
+  "Una restricción o atributo de calidad del sistema, como el rendimiento, la seguridad o la usabilidad.",
+  "Una característica del hardware y del entorno tecnológico sobre el que el sistema debe ejecutarse.",
+  "El presupuesto económico del proyecto y el plazo total estimado para entregarlo al cliente final."],
  correct:0,
  explain:"El requerimiento funcional describe QUÉ debe hacer el sistema: una función o servicio concreto, como «registrar un alumno» o «emitir una factura»."},
 
@@ -460,9 +460,9 @@ const QUESTIONS = [
  q:"¿Qué es un requerimiento NO FUNCIONAL?",
  opts:[
   "Una restricción o atributo de calidad: CÓMO debe comportarse el sistema (rendimiento, seguridad, usabilidad, disponibilidad).",
-  "Una función concreta como «registrar una venta».",
-  "Un caso de uso descrito paso a paso.",
-  "Un dato que se guarda en la base de datos."],
+  "Una función o servicio concreto que el sistema debe realizar, como «registrar una venta» o «emitir un comprobante».",
+  "Un caso de uso del sistema descrito paso a paso, con su flujo principal y sus flujos alternativos detallados.",
+  "Un dato o conjunto de datos que el sistema almacena de forma permanente en la base de datos relacional."],
  correct:0,
  explain:"El requerimiento no funcional es una restricción o atributo de calidad sobre CÓMO debe comportarse el sistema: rendimiento («responder en menos de 2 s»), seguridad, usabilidad, disponibilidad («99,9%»), etc."},
 
@@ -471,9 +471,9 @@ const QUESTIONS = [
  q:"¿Cómo se clasifican?",
  opts:[
   "a) y d) son funcionales (qué hace); b) es no funcional de rendimiento y c) es no funcional de usabilidad/accesibilidad.",
-  "Los cuatro son funcionales.",
-  "Los cuatro son no funcionales.",
-  "a) y b) son no funcionales; c) y d) son funcionales."],
+  "Los cuatro requisitos son funcionales, porque todos describen alguna acción concreta que el sistema debe realizar.",
+  "Los cuatro requisitos son no funcionales, porque todos expresan restricciones o atributos de calidad del sistema.",
+  "Las opciones a) y b) son no funcionales, mientras que las opciones c) y d) son requisitos funcionales del sistema."],
  correct:0,
  explain:"Regla: si describe QUÉ hace el sistema → funcional (registrar préstamo, generar reporte). Si describe CÓMO debe ser o una restricción de calidad → no funcional (responder en menos de 3 s = rendimiento; accesible para baja visión = usabilidad)."},
 
@@ -481,9 +481,9 @@ const QUESTIONS = [
  q:"¿Cómo se clasifican los requerimientos NO funcionales?",
  opts:[
   "De producto (usabilidad, eficiencia, fiabilidad, seguridad, portabilidad), organizacionales (estándares, proceso) y externos (legales, éticos, regulatorios).",
-  "Funcionales, de dominio y de usuario.",
-  "Unitarios, de integración y de sistema.",
-  "Predictivos, adaptativos y ágiles."],
+  "Se clasifican en requisitos funcionales, requisitos de dominio y requisitos de usuario, según la naturaleza y el origen de cada uno dentro del sistema.",
+  "Se clasifican en requisitos unitarios, requisitos de integración y requisitos de sistema, según el nivel de prueba al que corresponde cada uno.",
+  "Se clasifican en requisitos predictivos, requisitos adaptativos y requisitos ágiles, según el modelo de proceso elegido para el proyecto."],
  correct:0,
  explain:"Los no funcionales se agrupan en: de producto (usabilidad, eficiencia, fiabilidad, seguridad, portabilidad), organizacionales (estándares y procesos de la empresa) y externos (legales, éticos y regulatorios)."},
 
@@ -491,9 +491,9 @@ const QUESTIONS = [
  q:"¿Cuáles son los niveles de requerimientos?",
  opts:[
   "De negocio (objetivo de la organización), de usuario (lenguaje natural) y de sistema/funcionales (detallados y técnicos).",
-  "Bajo, medio y alto según su prioridad.",
-  "Funcional, no funcional y de dominio.",
-  "Inicial, elaborado y final."],
+  "De prioridad baja, media y alta, según la urgencia con que el cliente necesita cada funcionalidad del sistema.",
+  "Requisitos funcionales, requisitos no funcionales y requisitos de dominio, según lo que cada uno describe del sistema.",
+  "Nivel inicial, nivel elaborado y nivel final, según el grado de detalle alcanzado en cada etapa del proyecto."],
  correct:0,
  explain:"Por nivel de abstracción: de negocio (el objetivo de la organización), de usuario (en lenguaje natural, para el cliente) y de sistema (detallados y técnicos, para los desarrolladores)."},
 
@@ -501,9 +501,9 @@ const QUESTIONS = [
  q:"¿En qué se diferencian un requerimiento de usuario y uno de sistema?",
  opts:[
   "El de usuario está en lenguaje natural y apunta al cliente; el de sistema es técnico y detallado, dirigido a los desarrolladores.",
-  "El de usuario es técnico y el de sistema en lenguaje natural.",
-  "Son lo mismo con distinto nombre.",
-  "El de usuario es no funcional y el de sistema funcional."],
+  "El de usuario es técnico y detallado para los desarrolladores, mientras que el de sistema se escribe en lenguaje natural para el cliente.",
+  "En realidad son exactamente lo mismo y solo cambia el nombre con el que se los menciona en cada documento del proyecto.",
+  "El de usuario es siempre un requisito no funcional, mientras que el de sistema es siempre un requisito funcional del producto."],
  correct:0,
  explain:"El requerimiento de usuario se expresa en lenguaje natural y está pensado para el cliente/usuario; el de sistema es técnico y detallado, y su audiencia son los desarrolladores."},
 
@@ -511,9 +511,9 @@ const QUESTIONS = [
  q:"¿Cuáles son las etapas del proceso de requerimientos?",
  opts:[
   "Obtención/descubrimiento (elicitación), análisis y negociación, especificación/documentación y validación.",
-  "Comunicación, planeación, modelado y despliegue.",
-  "Unitarias, integración, sistema y aceptación.",
-  "Inicio, elaboración, construcción y transición."],
+  "Comunicación con el cliente, planeación del proyecto, modelado del sistema y despliegue final.",
+  "Pruebas unitarias, pruebas de integración, pruebas de sistema y pruebas de aceptación final.",
+  "Fase de inicio, fase de elaboración, fase de construcción y fase de transición del proyecto."],
  correct:0,
  explain:"El proceso de requerimientos es un ciclo: obtención/elicitación → análisis y negociación → especificación (ERS) → validación; y se repite hasta que el cliente aprueba la especificación."},
 
@@ -521,9 +521,9 @@ const QUESTIONS = [
  q:"¿En qué consiste la etapa de obtención (elicitación) de requerimientos?",
  opts:[
   "En descubrir, junto a los stakeholders, qué necesita el sistema mediante técnicas como entrevistas, escenarios y observación.",
-  "En verificar que el código no tenga errores de sintaxis.",
-  "En desplegar el sistema en producción.",
-  "En firmar el contrato económico con el cliente."],
+  "En verificar que el código fuente no tenga errores de sintaxis ni de lógica antes de compilarlo y entregarlo.",
+  "En desplegar e instalar el sistema terminado en el entorno de producción del cliente para su uso real.",
+  "En firmar el contrato económico con el cliente y acordar el presupuesto y los plazos del proyecto."],
  correct:0,
  explain:"La obtención o elicitación es descubrir, junto a los interesados, qué debe hacer el sistema, usando entrevistas, escenarios y casos de uso, observación/etnografía, cuestionarios y prototipos."},
 
@@ -531,9 +531,9 @@ const QUESTIONS = [
  q:"¿Cuál es la diferencia entre verificación y validación?",
  opts:[
   "Verificación: ¿lo construimos bien, según la especificación? Validación: ¿construimos el producto correcto, el que el cliente necesita?",
-  "Son exactamente lo mismo.",
-  "La verificación la hace el cliente y la validación la computadora.",
-  "La validación se hace antes de relevar y la verificación después de programar."],
+  "En realidad son exactamente el mismo concepto y solo cambia el término que se utiliza según el autor o el libro que se consulte.",
+  "La verificación siempre la hace el cliente final, mientras que la validación la realiza automáticamente la computadora al compilar.",
+  "La validación se hace siempre antes de relevar los requisitos y la verificación recién después de programar todo el sistema."],
  correct:0,
  explain:"Verificación = «¿lo construimos BIEN?» (contra la especificación). Validación = «¿construimos el producto CORRECTO?» (contra las necesidades reales del cliente)."},
 
@@ -541,9 +541,9 @@ const QUESTIONS = [
  q:"¿Cuáles son los 3 problemas típicos de la obtención de requisitos?",
  opts:[
   "De alcance (límites mal definidos), de comprensión (el cliente no sabe expresar qué quiere) y de volatilidad (los requisitos cambian).",
-  "De hardware, de software y de red.",
-  "De costo, de tiempo y de calidad.",
-  "De análisis, de diseño y de codificación."],
+  "Problemas de hardware insuficiente, problemas de software de base y problemas en la red de comunicaciones del cliente.",
+  "Problemas de costo elevado, problemas de tiempo o plazos ajustados y problemas de calidad del producto final entregado.",
+  "Problemas en la etapa de análisis, problemas en la etapa de diseño y problemas en la etapa de codificación del sistema."],
  correct:0,
  explain:"Los tres problemas clásicos son: de alcance (no se sabe bien hasta dónde llega el sistema), de comprensión (el cliente no logra expresar qué necesita) y de volatilidad (los requisitos cambian con el tiempo)."},
 
@@ -551,9 +551,9 @@ const QUESTIONS = [
  q:"¿Cuáles de estas son técnicas de obtención (elicitación) de requerimientos?",
  opts:[
   "Entrevistas, talleres/JAD, casos de uso/escenarios, observación, cuestionarios, prototipos y estudio de documentos.",
-  "Pruebas unitarias, de integración y de sistema.",
-  "Cascada, incremental y espiral.",
-  "Herencia, encapsulamiento y polimorfismo."],
+  "Pruebas unitarias, pruebas de integración, pruebas de sistema y pruebas de aceptación con el usuario final.",
+  "Modelo cascada, modelo incremental, modelo espiral y desarrollo guiado por prototipos evolutivos sucesivos.",
+  "Herencia, encapsulamiento, polimorfismo y abstracción, que son los cuatro pilares de la orientación a objetos."],
  correct:0,
  explain:"Entre las técnicas de elicitación están: entrevistas, talleres/JAD, casos de uso y escenarios, observación/etnografía, cuestionarios, prototipos, brainstorming y estudio de documentos existentes."},
 
@@ -561,9 +561,9 @@ const QUESTIONS = [
  q:"¿Cómo se valida un conjunto de requisitos y qué se chequea?",
  opts:[
   "Con revisiones/inspecciones, prototipos y generación de casos de prueba; chequeando validez, consistencia, completitud, realismo y verificabilidad.",
-  "Compilando el código y corriéndolo una sola vez.",
-  "Preguntándole al programador si le parecen bien.",
-  "Comprando el hardware adecuado."],
+  "Compilando el código fuente del sistema y corriéndolo una sola vez para comprobar si arroja algún error en pantalla durante la ejecución.",
+  "Preguntándole directamente al programador del equipo si los requisitos le parecen bien y si los va a poder implementar sin mayores problemas.",
+  "Comprando el hardware y los servidores más adecuados para garantizar que el sistema tenga buen rendimiento cuando finalmente se ejecute."],
  correct:0,
  explain:"La validación usa revisiones/inspecciones, prototipos y generación de casos de prueba, verificando que los requisitos sean válidos, consistentes, completos, realistas y verificables."},
 
@@ -571,9 +571,9 @@ const QUESTIONS = [
  q:"¿Por qué un requisito debe ser verificable?",
  opts:[
   "Porque si no se puede probar objetivamente que se cumple, queda ambiguo y no se sabe si el sistema lo satisface.",
-  "Porque así se escribe más rápido.",
-  "Porque lo exige el lenguaje de programación.",
-  "Porque reduce el costo del hardware."],
+  "Porque al ser verificable se escribe mucho más rápido y se ahorra bastante tiempo en la etapa de documentación.",
+  "Porque lo exige el lenguaje de programación elegido y el sistema no compila si los requisitos no son verificables.",
+  "Porque al ser verificable reduce de forma directa el costo del hardware y de los servidores del proyecto."],
  correct:0,
  explain:"Un requisito verificable permite comprobar objetivamente si el sistema lo cumple. Si no es verificable (p. ej. «el sistema debe ser rápido»), queda ambiguo y no se puede saber si fue satisfecho."},
 
@@ -581,9 +581,9 @@ const QUESTIONS = [
  q:"¿Qué secciones tiene una Especificación de Requerimientos de Software (SRS) según IEEE 830?",
  opts:[
   "Introducción, descripción general, requisitos específicos y apéndices.",
-  "Portada, índice, conclusiones y bibliografía.",
-  "Análisis, diseño, codificación y pruebas.",
-  "Inicio, elaboración, construcción y transición."],
+  "Portada, índice general, conclusiones y bibliografía consultada.",
+  "Análisis, diseño del sistema, codificación y pruebas finales.",
+  "Inicio del proyecto, elaboración, construcción y transición."],
  correct:0,
  explain:"La SRS/ERS según IEEE 830 se estructura en: Introducción, Descripción general, Requisitos específicos y Apéndices. Es el documento que registra de forma clara y completa los requerimientos."},
 
@@ -591,9 +591,9 @@ const QUESTIONS = [
  q:"¿Qué es una línea base (baseline) de requisitos?",
  opts:[
   "Una versión formalmente aprobada de los requisitos; desde ahí todo cambio pasa por el proceso formal.",
-  "El primer borrador informal de los requisitos.",
-  "La lista de errores encontrados en pruebas.",
-  "El cronograma de tareas del proyecto."],
+  "El primer borrador informal de los requisitos, escrito antes de la reunión inicial con el cliente.",
+  "La lista completa de los errores y defectos que se encontraron durante las pruebas del sistema.",
+  "El cronograma de tareas del proyecto con las fechas y los responsables de cada actividad planificada."],
  correct:0,
  explain:"La línea base es una versión de los requisitos formalmente aprobada y congelada. A partir de ella, cualquier modificación debe pasar por el proceso formal de gestión de cambios."},
 
@@ -601,9 +601,9 @@ const QUESTIONS = [
  q:"¿Qué pasos tiene la gestión de cambios de requerimientos?",
  opts:[
   "Solicitud → análisis de impacto → decisión (CCB) → implementación y actualización de la línea base.",
-  "Codificar → compilar → ejecutar → entregar.",
-  "Obtener → analizar → especificar → validar.",
-  "Inicio → elaboración → construcción → transición."],
+  "Codificar el cambio → compilar el sistema → ejecutar las pruebas → entregar al cliente final.",
+  "Obtener los requisitos → analizarlos → especificarlos en el documento → validarlos con el cliente.",
+  "Fase de inicio → fase de elaboración → fase de construcción → fase de transición final del proyecto."],
  correct:0,
  explain:"La gestión de cambios sigue: solicitud del cambio → análisis de impacto → decisión (a cargo del CCB, comité de control de cambios) → implementación y actualización de la línea base."},
 
@@ -611,9 +611,9 @@ const QUESTIONS = [
  q:"¿Qué es la trazabilidad de requerimientos y para qué sirve?",
  opts:[
   "Poder seguir un requerimiento desde su origen hasta su diseño, código y pruebas (ida y vuelta); sirve para medir el impacto de un cambio y asegurar que todo se implementó y probó.",
-  "Borrar los requerimientos que ya no se usan.",
-  "Traducir los requerimientos a otro idioma.",
-  "Ordenar los requerimientos alfabéticamente."],
+  "Consiste en borrar del documento los requerimientos que ya no se usan, para mantenerlo limpio y ordenado y evitar así confundir al equipo de desarrollo a lo largo del proyecto.",
+  "Consiste en traducir los requerimientos a otro idioma cuando el cliente o una parte del equipo de desarrollo trabaja en otro país y habla una lengua distinta a la del proyecto.",
+  "Consiste en ordenar todos los requerimientos en forma alfabética dentro del documento, para poder encontrarlos más rápido durante las reuniones de seguimiento del proyecto."],
  correct:0,
  explain:"La trazabilidad permite seguir un requerimiento hacia adelante (diseño, código, pruebas) y hacia atrás (su origen). Sirve para medir el impacto de un cambio y asegurar que todo lo pedido se implementó y se probó."},
 
@@ -622,9 +622,9 @@ const QUESTIONS = [
  q:"¿Cuál es la diferencia principal entre el paradigma estructurado y el orientado a objetos?",
  opts:[
   "El estructurado ve el sistema como funciones/procesos que actúan sobre datos separados; el OO lo ve como objetos que encapsulan juntos datos (atributos) y comportamiento (métodos).",
-  "El estructurado usa objetos y el OO usa funciones.",
-  "El estructurado es ágil y el OO es siempre cascada.",
-  "No hay ninguna diferencia entre ambos."],
+  "El paradigma estructurado usa objetos que encapsulan datos y métodos, mientras que el orientado a objetos trabaja con funciones y procesos que operan sobre datos totalmente separados.",
+  "El paradigma estructurado se utiliza siempre junto con metodologías ágiles, mientras que el orientado a objetos se aplica exclusivamente con el modelo en cascada tradicional.",
+  "En la práctica no existe ninguna diferencia real entre ambos paradigmas, ya que son simplemente dos formas distintas de nombrar exactamente el mismo enfoque de análisis."],
  correct:0,
  explain:"Estructurado: el sistema son funciones/procesos que operan sobre datos separados (herramientas: DFD, DER). OO: el sistema son objetos que encapsulan datos y comportamiento juntos (herramienta: UML)."},
 
@@ -632,9 +632,9 @@ const QUESTIONS = [
  q:"¿Qué tres estructuras de control usa la programación estructurada?",
  opts:[
   "Secuencia, selección (if/case) e iteración (while/for); se evita el goto.",
-  "Herencia, encapsulamiento y polimorfismo.",
-  "Entrada, proceso y salida.",
-  "Clase, objeto y método."],
+  "Herencia, encapsulamiento, polimorfismo y abstracción de datos.",
+  "Entrada de datos, proceso interno y salida de resultados.",
+  "Clase, objeto, atributo y método de instancia."],
  correct:0,
  explain:"La programación estructurada se basa en tres estructuras de control: secuencia, selección (if/case) e iteración (while/for), evitando el uso del goto que vuelve el código difícil de seguir."},
 
@@ -642,9 +642,9 @@ const QUESTIONS = [
  q:"En el diseño modular, ¿qué se busca respecto de cohesión y acoplamiento?",
  opts:[
   "Alta cohesión (cada módulo con una responsabilidad clara) y bajo acoplamiento (poca dependencia entre módulos).",
-  "Baja cohesión y alto acoplamiento.",
-  "Alta cohesión y alto acoplamiento.",
-  "Que ambos sean siempre máximos."],
+  "Baja cohesión entre las tareas de cada módulo y alto acoplamiento o dependencia entre los módulos.",
+  "Alta cohesión dentro de cada módulo y, a la vez, alto acoplamiento o dependencia entre los módulos.",
+  "Que tanto la cohesión como el acoplamiento sean siempre lo más altos posible en todo el diseño."],
  correct:0,
  explain:"El buen diseño busca alta cohesión (cada módulo hace una cosa bien definida) y bajo acoplamiento (los módulos dependen poco entre sí), lo que facilita el mantenimiento y la reutilización."},
 
@@ -652,9 +652,9 @@ const QUESTIONS = [
  q:"¿Qué es un DFD y cuáles son sus elementos?",
  opts:[
   "Diagrama de Flujo de Datos: muestra cómo fluyen y se transforman los datos; elementos: procesos, flujos de datos, almacenes y entidades externas.",
-  "Un diagrama de clases con atributos y métodos.",
-  "Un diagrama de casos de uso con actores y óvalos.",
-  "Un cronograma de tareas con fechas."],
+  "Un diagrama de clases que muestra todas las clases del sistema con sus atributos, sus métodos y las relaciones de asociación entre ellas.",
+  "Un diagrama de casos de uso que representa a los actores, los óvalos de cada caso y las relaciones include y extend entre ellos.",
+  "Un cronograma de tareas con las fechas de inicio y de fin de cada actividad del proyecto y los responsables asignados a cada una."],
  correct:0,
  explain:"El DFD (Diagrama de Flujo de Datos) muestra cómo los datos fluyen y se transforman dentro del sistema. Sus cuatro elementos son: procesos, flujos de datos, almacenes (data stores) y entidades externas."},
 
@@ -663,9 +663,9 @@ const QUESTIONS = [
  q:"¿Cómo se clasifican esos elementos en el DFD?",
  opts:[
   "Alumno y Departamento = entidades externas; Validar/Registrar = procesos; Materias e Inscripciones = almacenes; solicitud de inscripción = flujo de datos.",
-  "Todos son procesos.",
-  "Alumno y Departamento = almacenes; Materias e Inscripciones = entidades externas.",
-  "Validar y Registrar = flujos de datos; la solicitud = proceso."],
+  "Todos los elementos que se mencionan son procesos internos del sistema, ya que cada uno realiza alguna acción o transformación sobre los datos que recibe.",
+  "Alumno y Departamento Académico son los almacenes de datos del sistema, mientras que Materias e Inscripciones son las entidades externas que están afuera.",
+  "Validar y Registrar inscripción son flujos de datos que viajan por el sistema, mientras que la solicitud de inscripción es un proceso interno que transforma."],
  correct:0,
  explain:"Entidades externas (fuera del sistema): Alumno, Departamento Académico. Procesos (transforman datos): Validar y Registrar inscripción. Almacenes (datos en reposo): Materias, Inscripciones. Flujo de datos (dato que viaja): la solicitud de inscripción."},
 
@@ -673,9 +673,9 @@ const QUESTIONS = [
  q:"¿Qué es el diagrama de contexto en el análisis estructurado?",
  opts:[
   "El DFD de nivel 0: todo el sistema como un único proceso, con sus entidades externas y los flujos principales.",
-  "El DFD de nivel 1 explotado en subprocesos.",
-  "El diagrama de clases del sistema.",
-  "El diagrama entidad-relación con cardinalidades."],
+  "El DFD de nivel 1, donde el sistema ya aparece explotado o detallado en varios subprocesos internos.",
+  "El diagrama de clases del sistema, con todas las clases, sus atributos, sus métodos y sus relaciones.",
+  "El diagrama entidad-relación del sistema, con sus entidades, atributos y las cardinalidades de cada relación."],
  correct:0,
  explain:"El diagrama de contexto es el DFD de nivel 0: representa todo el sistema como una única burbuja/proceso, rodeada por las entidades externas y los flujos principales. Define la frontera del sistema."},
 
@@ -683,9 +683,9 @@ const QUESTIONS = [
  q:"En un DFD, ¿qué son un «agujero negro» y un «proceso milagro»?",
  opts:[
   "Errores: un agujero negro es un proceso solo con entradas y sin salidas; un proceso milagro tiene solo salidas sin entradas.",
-  "Dos tipos válidos de almacén de datos.",
-  "Nombres de entidades externas especiales.",
-  "Dos clases de flujo de datos permitidos."],
+  "Son dos tipos perfectamente válidos de almacén de datos que se utilizan para guardar información en reposo dentro de cualquier DFD.",
+  "Son los nombres que reciben dos clases de entidades externas especiales que siempre se ubican por fuera del límite del sistema.",
+  "Son dos clases de flujo de datos perfectamente permitidos que conectan a los procesos con los almacenes dentro del diagrama."],
  correct:0,
  explain:"Son errores típicos al construir un DFD: el «agujero negro» recibe datos pero no produce ninguna salida; el «proceso milagro» genera salidas sin haber recibido entradas. Ambos indican un modelado incorrecto."},
 
@@ -693,9 +693,9 @@ const QUESTIONS = [
  q:"¿Qué modela el DER y qué indica la cardinalidad?",
  opts:[
   "Modela entidades, atributos y relaciones; la cardinalidad indica cuántas instancias se relacionan (1:1, 1:N, N:M).",
-  "Modela procesos y flujos de datos; la cardinalidad mide la velocidad.",
-  "Modela clases y métodos; la cardinalidad cuenta los métodos.",
-  "Modela actores y casos de uso; la cardinalidad cuenta actores."],
+  "Modela los procesos y los flujos de datos del sistema; la cardinalidad mide la velocidad de cada flujo.",
+  "Modela las clases y sus métodos del sistema; la cardinalidad cuenta cuántos métodos tiene cada clase.",
+  "Modela los actores y los casos de uso del sistema; la cardinalidad cuenta cuántos actores participan."],
  correct:0,
  explain:"El DER (Diagrama Entidad-Relación) modela las entidades, sus atributos y las relaciones entre ellas. La cardinalidad indica cuántas instancias de una entidad se relacionan con la otra: 1:1, 1:N o N:M."},
 
@@ -703,9 +703,9 @@ const QUESTIONS = [
  q:"En la POO, ¿qué es la abstracción?",
  opts:[
   "Quedarse con las características esenciales de un objeto para el problema, ignorando los detalles irrelevantes.",
-  "Ocultar los datos internos y exponer solo operaciones.",
-  "Que una clase hija herede de una clase padre.",
-  "Que un mismo método se comporte distinto según el objeto."],
+  "Ocultar los datos internos del objeto y exponer hacia afuera únicamente sus operaciones o métodos públicos.",
+  "Que una clase hija herede y extienda los atributos y los métodos definidos en una clase padre más general.",
+  "Que un mismo método o mensaje se comporte de forma distinta según el objeto concreto que lo recibe."],
  correct:0,
  explain:"La abstracción es uno de los 4 pilares de la POO: consiste en modelar quedándose con las características esenciales de un objeto relevantes para el problema, dejando de lado los detalles que no importan."},
 
@@ -713,9 +713,9 @@ const QUESTIONS = [
  q:"En la POO, ¿qué es el encapsulamiento?",
  opts:[
   "Ocultar los datos internos del objeto y exponer solo sus operaciones.",
-  "Reutilizar atributos y métodos de una clase padre.",
-  "Que un mismo mensaje actúe distinto según el objeto.",
-  "Quedarse solo con lo esencial del objeto."],
+  "Reutilizar los atributos y los métodos definidos en una clase padre.",
+  "Que un mismo mensaje o método actúe distinto según el objeto.",
+  "Quedarse solo con lo esencial del objeto e ignorar lo irrelevante."],
  correct:0,
  explain:"El encapsulamiento oculta el estado interno del objeto (sus datos) y solo expone sus operaciones/métodos públicos. Protege la integridad de los datos y reduce el acoplamiento."},
 
@@ -723,9 +723,9 @@ const QUESTIONS = [
  q:"En la POO, ¿qué es la herencia?",
  opts:[
   "Que una clase hija reutilice y extienda los atributos y métodos de una clase padre.",
-  "Ocultar los datos internos del objeto.",
-  "Quedarse con lo esencial e ignorar lo irrelevante.",
-  "Que un mismo método se comporte distinto según el objeto."],
+  "Ocultar los datos internos del objeto y exponer hacia afuera solo sus operaciones públicas.",
+  "Quedarse con lo esencial del objeto para el problema e ignorar por completo lo irrelevante.",
+  "Que un mismo método o mensaje se comporte de forma distinta según el objeto que lo recibe."],
  correct:0,
  explain:"La herencia permite que una clase hija reutilice y extienda los atributos y métodos de una clase padre, favoreciendo la reutilización y la organización jerárquica de las clases."},
 
@@ -733,9 +733,9 @@ const QUESTIONS = [
  q:"En la POO, ¿qué es el polimorfismo?",
  opts:[
   "Que un mismo mensaje/método se comporte distinto según el objeto que lo recibe.",
-  "Que una clase herede de otra.",
-  "Ocultar los datos internos del objeto.",
-  "Modelar quedándose solo con lo esencial."],
+  "Que una clase hija herede los atributos y los métodos de otra clase padre.",
+  "Ocultar los datos internos del objeto y exponer solo sus métodos públicos.",
+  "Modelar quedándose solo con lo esencial e ignorando los detalles irrelevantes."],
  correct:0,
  explain:"El polimorfismo permite que un mismo mensaje o método produzca comportamientos distintos según el objeto que lo recibe (p. ej. el método dibujar() actúa distinto en un Círculo y en un Cuadrado)."},
 
@@ -743,9 +743,9 @@ const QUESTIONS = [
  q:"¿Cuál es la diferencia entre clase y objeto?",
  opts:[
   "La clase es el molde/plantilla; el objeto es una instancia concreta creada a partir de ella.",
-  "El objeto es el molde y la clase la instancia concreta.",
-  "Son sinónimos exactos.",
-  "La clase es un proceso del DFD y el objeto una entidad externa."],
+  "El objeto es el molde o plantilla y la clase es la instancia concreta creada a partir de él.",
+  "Son sinónimos exactos: dos palabras distintas que nombran exactamente el mismo concepto.",
+  "La clase es un proceso interno del DFD y el objeto es una entidad externa del sistema."],
  correct:0,
  explain:"La clase es la plantilla que define atributos y métodos comunes; el objeto es una instancia concreta de esa clase, con valores propios. Si «Cliente» es la clase, «Fabricio» es un objeto."},
 
@@ -754,9 +754,9 @@ const QUESTIONS = [
  q:"¿Qué tipo de relación es cada una?",
  opts:[
   "(1) Agregación (todo-parte débil: la parte sobrevive sin el todo); (2) Composición (todo-parte fuerte: la parte muere con el todo).",
-  "(1) Composición y (2) Agregación.",
-  "Ambas son herencia.",
-  "Ambas son asociación simple sin diferencia."],
+  "(1) es una composición (todo-parte fuerte) y (2) es una agregación (todo-parte débil), justo al revés del caso anterior.",
+  "Ambas relaciones son en realidad casos de herencia entre una clase padre general y sus clases hijas más específicas.",
+  "Ambas son simplemente una asociación común entre clases, sin que exista ninguna diferencia de fuerza entre la parte y el todo."],
  correct:0,
  explain:"Agregación = todo-parte débil: la parte sobrevive sin el todo (Equipo–Jugador). Composición = todo-parte fuerte: la parte no existe sin el todo (Casa–Habitación)."},
 
@@ -764,9 +764,9 @@ const QUESTIONS = [
  q:"¿Qué es UML y para qué sirve?",
  opts:[
   "Un lenguaje gráfico estándar para modelar sistemas orientados a objetos; es notación, no metodología.",
-  "Un lenguaje de programación orientado a objetos.",
-  "Una metodología ágil para gestionar proyectos.",
-  "Una base de datos relacional."],
+  "Un lenguaje de programación orientado a objetos, pensado para escribir el código fuente del sistema.",
+  "Una metodología ágil para gestionar proyectos de software por iteraciones cortas y con feedback.",
+  "Una base de datos relacional donde se almacenan las clases y los objetos del sistema modelado."],
  correct:0,
  explain:"UML (Unified Modeling Language) es el lenguaje gráfico estándar para modelar sistemas OO. Es notación (una forma de dibujar/representar), no una metodología; sus diagramas incluyen clases, casos de uso, secuencia, actividad y estados."},
 
@@ -774,9 +774,9 @@ const QUESTIONS = [
  q:"¿Cuántos diagramas tiene UML 2 y cómo se agrupan?",
  opts:[
   "14: 7 estructurales (clases, objetos, componentes, despliegue, paquetes, estructura compuesta, perfiles) y 7 de comportamiento (casos de uso, actividad, estados, secuencia, comunicación, tiempos, interacción).",
-  "4: cascada, incremental, espiral y ágil.",
-  "3: DFD, DER y diccionario de datos.",
-  "7: solo los de comportamiento."],
+  "Son solo 4 diagramas en total, que se corresponden directamente con los cuatro modelos de proceso más conocidos: el modelo cascada, el incremental, el espiral y el desarrollo ágil iterativo.",
+  "Son únicamente 3 diagramas en total, todos del análisis estructurado clásico: el Diagrama de Flujo de Datos (DFD), el Diagrama Entidad-Relación (DER) y el diccionario de datos asociado.",
+  "Son solamente 7 diagramas en total, que son exclusivamente los diagramas de comportamiento, dado que UML 2 no define ningún diagrama de tipo estructural en su estándar."],
  correct:0,
  explain:"UML 2 define 14 diagramas: 7 estructurales (clases, objetos, componentes, despliegue, paquetes, estructura compuesta y perfiles) y 7 de comportamiento (casos de uso, actividad, estados, secuencia, comunicación, tiempos e interacción)."},
 
@@ -785,9 +785,9 @@ const QUESTIONS = [
  q:"¿Qué diagrama UML estás construyendo y qué muestra?",
  opts:[
   "Un diagrama de clases: muestra clases con atributos y métodos, y sus relaciones con multiplicidad (Cliente 1 — * Pedido).",
-  "Un diagrama de secuencia con líneas de vida.",
-  "Un diagrama de casos de uso con actores.",
-  "Un DFD con procesos y almacenes."],
+  "Un diagrama de secuencia, que muestra las líneas de vida de los objetos y el orden temporal de los mensajes que se envían.",
+  "Un diagrama de casos de uso, que muestra a los actores del sistema y los óvalos de cada uno de los casos de uso involucrados.",
+  "Un Diagrama de Flujo de Datos (DFD), que muestra los procesos internos, los almacenes y los flujos de datos del sistema."],
  correct:0,
  explain:"El diagrama de clases muestra las clases (con atributos y métodos) y sus relaciones con multiplicidad: Cliente «1 — *» Pedido (un cliente, muchos pedidos) y Pedido «* — *» Producto (muchos a muchos)."},
 
@@ -795,9 +795,9 @@ const QUESTIONS = [
  q:"¿Qué representa un diagrama de secuencia?",
  opts:[
   "El orden temporal en que los objetos se envían mensajes para realizar una funcionalidad.",
-  "Las clases del sistema con sus atributos y métodos.",
-  "Los actores y los casos de uso del sistema.",
-  "El flujo de los datos entre procesos y almacenes."],
+  "Las clases del sistema con sus atributos, sus métodos y las relaciones de asociación entre ellas.",
+  "Los actores y los casos de uso del sistema, con sus relaciones include, extend y generalización.",
+  "El flujo de los datos entre los procesos, los almacenes y las entidades externas del sistema."],
  correct:0,
  explain:"El diagrama de secuencia (de comportamiento) muestra el orden temporal en que los objetos intercambian mensajes a lo largo de sus líneas de vida para llevar a cabo una funcionalidad."},
 
@@ -805,9 +805,9 @@ const QUESTIONS = [
  q:"¿Qué es un caso de uso y quién los introdujo?",
  opts:[
   "Describe cómo un actor interactúa con el sistema para lograr un objetivo con valor; capta requisitos funcionales desde la perspectiva del usuario. Los introdujo Ivar Jacobson (1992).",
-  "Es un diagrama de la base de datos; lo creó Codd.",
-  "Es el código fuente del sistema; lo creó Turing.",
-  "Es una prueba de integración; la creó Royce."],
+  "Es un diagrama que representa la estructura completa de la base de datos del sistema, con todas sus tablas y relaciones; fue creado por Edgar Codd a comienzos de los años setenta.",
+  "Es el código fuente completo del sistema, escrito en un lenguaje de programación de alto nivel y luego compilado; el concepto fue creado por Alan Turing hace varias décadas.",
+  "Es una prueba de integración que verifica que los distintos módulos del sistema funcionen correctamente juntos; esta técnica fue creada por Winston Royce."],
  correct:0,
  explain:"Un caso de uso describe cómo los actores interactúan con el sistema para lograr un objetivo con valor, capturando requisitos funcionales en lenguaje natural. Fueron introducidos por Ivar Jacobson en 1992."},
 
@@ -815,9 +815,9 @@ const QUESTIONS = [
  q:"En casos de uso, ¿qué es un actor y qué tipos hay?",
  opts:[
   "Un rol (no una persona concreta) que interactúa con el sistema desde fuera de su límite; primario (inicia el caso para su objetivo) y secundario/de apoyo (el sistema lo necesita; puede ser otro sistema).",
-  "Un proceso interno que transforma datos.",
-  "Un almacén donde se guardan datos en reposo.",
-  "El código que implementa la funcionalidad."],
+  "Un proceso interno del sistema que recibe datos de entrada, los transforma según una lógica determinada y luego produce nuevos datos de salida que viajan hacia los almacenes y otras entidades.",
+  "Un almacén o depósito de datos donde el sistema guarda información en reposo de forma permanente, como por ejemplo una tabla dentro de una base de datos relacional del proyecto.",
+  "El fragmento de código fuente que implementa internamente la funcionalidad descrita en el caso de uso, escrito por el equipo de desarrollo en el lenguaje elegido."],
  correct:0,
  explain:"El actor es un rol (no una persona específica) que interactúa con el sistema y siempre va fuera de su límite. Primario: inicia el caso para cumplir su objetivo (ej. Cliente). Secundario/de apoyo: el sistema lo necesita para completar el caso (ej. Banco)."},
 
@@ -825,9 +825,9 @@ const QUESTIONS = [
  q:"¿Cuál es la diferencia entre las relaciones «include» y «extend» en casos de uso?",
  opts:[
   "Include: el caso incluido SIEMPRE se ejecuta (obligatorio y reutilizable). Extend: se ejecuta SOLO bajo una condición (opcional), en un punto de extensión.",
-  "Include es opcional y extend es obligatorio.",
-  "Son sinónimos, dan lo mismo.",
-  "Include vincula actores y extend vincula almacenes."],
+  "Include es totalmente opcional y se ejecuta solo bajo una condición, mientras que extend es obligatorio y se ejecuta siempre como parte del caso base.",
+  "Son en realidad sinónimos y dan exactamente lo mismo, ya que son simplemente dos nombres distintos para la misma relación entre casos de uso.",
+  "La relación include sirve para vincular a los actores con el sistema, mientras que la relación extend se usa para vincular los almacenes de datos entre sí."],
  correct:0,
  explain:"Include = el caso incluido siempre se ejecuta como parte del base (comportamiento común, reutilizable): «Retirar dinero» include «Autenticar usuario». Extend = se agrega solo si se cumple una condición (opcional): «Imprimir comprobante» extend «Retirar dinero»."},
 
@@ -835,9 +835,9 @@ const QUESTIONS = [
  q:"En casos de uso, ¿qué expresa la relación de generalización?",
  opts:[
   "Que un actor o un caso de uso hereda de otro (ej. «Pagar con tarjeta» y «Pagar en efectivo» generalizan a «Pagar»).",
-  "Que un caso siempre incluye a otro de forma obligatoria.",
-  "Que un caso se agrega a otro solo bajo condición.",
-  "Que un actor está fuera del límite del sistema."],
+  "Que un caso de uso siempre incluye a otro de forma obligatoria, ejecutándolo como un comportamiento común reutilizable.",
+  "Que un caso de uso se agrega a otro solo bajo una determinada condición opcional, en un punto de extensión definido.",
+  "Que un actor del sistema siempre se ubica por fuera del límite del sistema, ya que representa un rol externo a él."],
  correct:0,
  explain:"La generalización indica que un actor o caso de uso hereda de otro más general: «Pagar con tarjeta» y «Pagar en efectivo» son especializaciones de «Pagar», compartiendo su comportamiento base."},
 
@@ -845,9 +845,9 @@ const QUESTIONS = [
  q:"¿Qué escenarios (flujos) componen un caso de uso?",
  opts:[
   "Flujo principal/básico (camino feliz), flujos alternativos (variantes válidas) y flujos de excepción (cuando algo falla).",
-  "Flujo de entrada, flujo de proceso y flujo de salida.",
-  "Flujo unitario, de integración y de aceptación.",
-  "Flujo de datos, de control y temporal."],
+  "Flujo de entrada de datos, flujo de proceso interno y flujo de salida de resultados hacia el usuario final.",
+  "Flujo de pruebas unitarias, flujo de pruebas de integración y flujo de pruebas de aceptación final con el cliente.",
+  "Flujo de datos, flujo de control de la lógica y flujo temporal de los mensajes entre los objetos del sistema."],
  correct:0,
  explain:"Un caso de uso se compone de: flujo principal o básico (el «camino feliz», cuando todo sale bien), flujos alternativos (variantes válidas que también cumplen el objetivo) y flujos de excepción (qué pasa cuando algo falla, p. ej. PIN incorrecto)."},
 
@@ -855,9 +855,9 @@ const QUESTIONS = [
  q:"¿Qué lleva la especificación textual de un caso de uso?",
  opts:[
   "Nombre, actores, objetivo, precondiciones, postcondiciones, flujo principal, flujos alternativos y de excepción, frecuencia y requisitos no funcionales.",
-  "Solo el dibujo con los óvalos y los actores.",
-  "El código fuente y la base de datos.",
-  "El presupuesto y el cronograma del proyecto."],
+  "Solamente el dibujo del diagrama de casos de uso, con los óvalos de cada caso, los actores del sistema y las líneas que conectan a unos con otros.",
+  "El código fuente completo del sistema junto con el diseño detallado de todas las tablas de la base de datos relacional que utiliza el proyecto.",
+  "El presupuesto económico total y el cronograma detallado del proyecto, con todas las fechas de entrega y los responsables asignados a cada tarea."],
  correct:0,
  explain:"El mayor valor del caso de uso está en su texto. La plantilla incluye: nombre, actores, objetivo, precondiciones, postcondiciones, flujo principal (pasos numerados), flujos alternativos y de excepción, frecuencia y requisitos no funcionales asociados."},
 
@@ -865,9 +865,9 @@ const QUESTIONS = [
  q:"¿Cuál es el nivel de granularidad correcto de un caso de uso?",
  opts:[
   "Un objetivo completo del usuario (ej. «Retirar dinero»), no un paso suelto («Ingresar PIN») ni algo demasiado amplio («Operar el cajero»).",
-  "Siempre el paso más pequeño posible, como «hacer clic en un botón».",
-  "Todo el sistema en un único caso de uso gigante.",
-  "Una clase con sus atributos y métodos."],
+  "Siempre el paso más pequeño y atómico posible, como por ejemplo «hacer clic en un botón» o «escribir un número» en un campo de texto.",
+  "Todo el sistema completo modelado dentro de un único caso de uso gigante que abarca de una sola vez absolutamente todas las funciones del producto.",
+  "Una clase del sistema con todos sus atributos y todos sus métodos, modelada exactamente igual que en un diagrama de clases de UML."],
  correct:0,
  explain:"Un buen caso de uso representa un objetivo completo del usuario (Retirar dinero). No debe ser un paso suelto (Ingresar PIN, demasiado fino) ni algo excesivamente amplio (Operar el cajero, demasiado grueso)."},
 
@@ -875,9 +875,9 @@ const QUESTIONS = [
  q:"¿Cómo se complementan el diagrama de casos de uso y la especificación textual?",
  opts:[
   "El diagrama da la vista general (qué actores, qué casos y cómo se relacionan); la especificación textual da el detalle (los pasos). Se usan juntos.",
-  "Solo se usa el diagrama; el texto es innecesario.",
-  "Solo se usa el texto; el diagrama es decorativo.",
-  "Son herramientas de paradigmas distintos que no se combinan."],
+  "En la práctica solo se utiliza el diagrama de casos de uso, dado que la especificación textual con los pasos detallados resulta totalmente innecesaria.",
+  "En la práctica solo se utiliza la especificación textual con los pasos detallados, mientras que el diagrama de casos de uso es apenas algo decorativo.",
+  "Son herramientas que pertenecen a dos paradigmas totalmente distintos y, por lo tanto, nunca se combinan ni se utilizan dentro de un mismo proyecto."],
  correct:0,
  explain:"El diagrama brinda la vista general (actores, casos y relaciones include/extend/generalización); la especificación textual aporta el detalle de los pasos de cada caso. Se usan en conjunto."},
 
@@ -886,9 +886,9 @@ const QUESTIONS = [
  q:"¿Cómo modelás «Autenticar usuario» y por qué?",
  opts:[
   "Con una relación «include», porque se ejecuta siempre como parte de cada caso de uso.",
-  "Con una relación «extend», porque es opcional.",
-  "Como un actor secundario fuera del sistema.",
-  "Como un almacén de datos del sistema."],
+  "Con una relación «extend», porque se ejecuta solo de forma opcional bajo una condición.",
+  "Como un actor secundario de apoyo que se ubica por fuera del límite del sistema.",
+  "Como un almacén de datos interno del sistema donde se guarda la información en reposo."],
  correct:0,
  explain:"«Autenticar usuario» se modela con include porque es un comportamiento común y obligatorio que se ejecuta siempre en «Retirar dinero», «Consultar saldo» y «Cambiar PIN». El include factoriza ese comportamiento reutilizable."},
 
@@ -896,9 +896,9 @@ const QUESTIONS = [
  q:"¿En qué se diferencian un caso de uso y una historia de usuario?",
  opts:[
   "El caso de uso es detallado y formal (flujos, plantilla, diagrama), del enfoque tradicional/OO; la historia de usuario es corta e informal («Como… quiero… para…»), del enfoque ágil y se completa con conversación.",
-  "La historia de usuario es más formal y extensa que el caso de uso.",
-  "El caso de uso es ágil y la historia de usuario es estructurada.",
-  "Son exactamente lo mismo."],
+  "La historia de usuario es mucho más formal, detallada y extensa que el caso de uso, ya que incluye una plantilla completa con flujos principales, flujos alternativos, precondiciones y un diagrama del enfoque tradicional.",
+  "El caso de uso pertenece al enfoque ágil y es corto e informal con el formato «Como… quiero… para…», mientras que la historia de usuario pertenece al enfoque estructurado tradicional y es muy detallada.",
+  "En realidad son exactamente lo mismo y solo cambia el nombre, ya que tanto el caso de uso como la historia de usuario son dos formas idénticas de capturar los mismos requisitos funcionales del sistema."],
  correct:0,
  explain:"Caso de uso: detallado y formal (plantilla + diagrama, con flujos y escenarios), del enfoque tradicional/OO. Historia de usuario: corta e informal («Como… quiero… para…»), del enfoque ágil; el detalle surge en la conversación posterior."},
 
@@ -907,9 +907,9 @@ const QUESTIONS = [
  q:"El primer valor del Manifiesto Ágil prioriza…",
  opts:[
   "Individuos e interacciones, por sobre procesos y herramientas.",
-  "Procesos y herramientas, por sobre los individuos.",
-  "La documentación extensiva, por sobre las personas.",
-  "El contrato, por sobre la colaboración."],
+  "Los procesos y las herramientas, por sobre los individuos y sus interacciones.",
+  "La documentación extensiva y detallada, por sobre las personas del equipo.",
+  "La negociación del contrato, por sobre la colaboración con el cliente."],
  correct:0,
  explain:"El primer valor del Manifiesto: «Individuos e interacciones SOBRE procesos y herramientas». Las personas y su comunicación son lo que resuelve los problemas."},
 
@@ -917,9 +917,9 @@ const QUESTIONS = [
  q:"El segundo valor del Manifiesto Ágil prioriza…",
  opts:[
   "Software funcionando, por sobre documentación extensiva.",
-  "Documentación extensiva, por sobre el software funcionando.",
-  "Seguir un plan, por sobre responder al cambio.",
-  "Procesos, por sobre individuos."],
+  "Documentación extensiva y detallada, por sobre el software funcionando.",
+  "Seguir un plan cerrado, por sobre responder al cambio constante.",
+  "Los procesos y las herramientas, por sobre los individuos del equipo."],
  correct:0,
  explain:"El segundo valor: «Software funcionando SOBRE documentación extensiva». La principal medida de progreso es el software que funciona y aporta valor."},
 
@@ -928,8 +928,8 @@ const QUESTIONS = [
  opts:[
   "La colaboración con el cliente, por sobre la negociación contractual.",
   "La negociación contractual, por sobre la colaboración con el cliente.",
-  "Las herramientas, por sobre las interacciones.",
-  "El plan rígido, por sobre el cambio."],
+  "Los procesos y las herramientas, por sobre las interacciones del equipo.",
+  "Seguir un plan rígido y cerrado, por sobre responder al cambio constante."],
  correct:0,
  explain:"El tercer valor: «Colaboración con el cliente SOBRE negociación contractual». El cliente es parte del equipo y colabora de forma continua."},
 
@@ -937,9 +937,9 @@ const QUESTIONS = [
  q:"El cuarto valor del Manifiesto Ágil prioriza…",
  opts:[
   "Responder al cambio, por sobre seguir un plan.",
-  "Seguir un plan, por sobre responder al cambio.",
-  "La documentación, por sobre el software funcionando.",
-  "Los procesos, por sobre los individuos."],
+  "Seguir un plan cerrado, por sobre responder al cambio.",
+  "La documentación extensiva, por sobre el software funcionando.",
+  "Los procesos y herramientas, por sobre los individuos."],
  correct:0,
  explain:"El cuarto valor: «Responder al cambio SOBRE seguir un plan». Como los requisitos evolucionan, adaptarse aporta más valor que aferrarse a un plan inicial."},
 
@@ -947,9 +947,9 @@ const QUESTIONS = [
  q:"¿Dónde y cuándo se firmó el Manifiesto Ágil, y por cuántas personas?",
  opts:[
   "En Snowbird, Utah, en 2001, por 17 referentes del desarrollo de software.",
-  "En Silicon Valley, en 1991, por 4 programadores.",
-  "En la conferencia de la NATO, en 1968, por 10 ingenieros.",
-  "En Buenos Aires, en 2010, por 50 desarrolladores."],
+  "En Silicon Valley, California, en 1991, por 4 programadores reconocidos.",
+  "En la conferencia de la OTAN/NATO, en 1968, por 10 ingenieros de software.",
+  "En la ciudad de Buenos Aires, en 2010, por 50 desarrolladores ágiles."],
  correct:0,
  explain:"El Manifiesto Ágil se firmó en Snowbird (Utah) en 2001 por 17 referentes del desarrollo de software. Define 4 valores y 12 principios."},
 
@@ -957,9 +957,9 @@ const QUESTIONS = [
  q:"¿Cuál es la diferencia entre el enfoque ágil y el cascada?",
  opts:[
   "La cascada planifica todo por adelantado y entrega al final (predictivo); el ágil entrega en iteraciones cortas, con feedback continuo, y abraza el cambio (adaptativo).",
-  "El ágil planifica todo al inicio y la cascada entrega por iteraciones.",
-  "Son lo mismo con distinto nombre.",
-  "El ágil no admite cambios y la cascada sí."],
+  "El enfoque ágil planifica absolutamente todo al inicio del proyecto y entrega al final, mientras que la cascada entrega el sistema por iteraciones cortas con feedback continuo del cliente.",
+  "En realidad son exactamente lo mismo y solo cambia el nombre, porque ambos enfoques planifican el trabajo y entregan el software exactamente de la misma manera.",
+  "El enfoque ágil no admite ningún tipo de cambio una vez que se inició, mientras que la cascada sí permite cambiar libremente los requisitos en cualquier fase del proyecto."],
  correct:0,
  explain:"Cascada = predictivo: planifica todo por adelantado y entrega al final. Ágil = adaptativo: entrega en iteraciones cortas, con feedback continuo del cliente, y abraza el cambio."},
 
@@ -969,8 +969,8 @@ const QUESTIONS = [
  opts:[
   "«Como socio quiero reservar un libro disponible para asegurarme de retirarlo cuando vaya». La prioriza el Product Owner.",
   "«El sistema deberá implementar un módulo de reservas con base de datos relacional». La prioriza el programador.",
-  "«Función reservarLibro(idLibro, idSocio)». La prioriza el Scrum Master.",
-  "«Reservas: 48 horas máximo». La prioriza el cliente sin intervención del equipo."],
+  "«Función reservarLibro(idLibro, idSocio) que accede a la base de datos». La prioriza el Scrum Master del equipo.",
+  "«Reservas válidas por 48 horas como máximo». La prioriza el cliente directamente, sin intervención del equipo."],
  correct:0,
  explain:"El formato es «Como (rol) quiero (funcionalidad) para (beneficio)»: «Como socio quiero reservar un libro disponible para asegurarme de retirarlo». La prioriza el Product Owner, que representa al cliente y ordena el backlog según el valor."},
 
@@ -978,9 +978,9 @@ const QUESTIONS = [
  q:"¿Qué son las 3 C de una historia de usuario?",
  opts:[
   "Card (tarjeta escrita), Conversation (charla con el cliente) y Confirmation (criterios de aceptación).",
-  "Clase, Composición y Cardinalidad.",
-  "Código, Compilación y Commit.",
-  "Cliente, Contrato y Cronograma."],
+  "Clase, Composición de objetos y Cardinalidad de las relaciones entre las entidades del modelo.",
+  "Escritura del Código fuente, Compilación del sistema completo y Commit final en el repositorio.",
+  "Cliente del proyecto, Contrato firmado con la empresa y Cronograma detallado de las entregas."],
  correct:0,
  explain:"Las 3 C de Ron Jeffries: Card (la tarjeta breve que la describe), Conversation (la conversación con el cliente que aporta el detalle) y Confirmation (los criterios de aceptación que confirman que está terminada)."},
 
@@ -988,9 +988,9 @@ const QUESTIONS = [
  q:"¿Qué significa el acrónimo INVEST para una buena historia de usuario?",
  opts:[
   "Independiente, Negociable, Valiosa, Estimable, Small (pequeña) y Testeable.",
-  "Inicio, Negociación, Validación, Entrega, Sprint y Test.",
-  "Iterativo, Numérico, Visual, Estándar, Simple y Total.",
-  "Individuos, Negocio, Valor, Equipo, Software y Tiempo."],
+  "Inicio, Negociación, Validación, Entrega, Sprint corto y Test final del producto.",
+  "Iterativo, Numérico, Visual, Estándar, Simple y Total del producto entregado.",
+  "Individuos, Negocio, Valor, Equipo, Software y Tiempo de entrega al cliente."],
  correct:0,
  explain:"INVEST describe una buena historia: Independiente, Negociable, Valiosa, Estimable, Small (pequeña, abordable en un sprint) y Testeable (verificable con criterios de aceptación)."},
 
@@ -998,9 +998,9 @@ const QUESTIONS = [
  q:"¿Qué son los story points y el Planning Poker?",
  opts:[
   "Story points: medida relativa de esfuerzo/complejidad (no horas). Planning Poker: estimación por consenso con cartas (escala Fibonacci).",
-  "Story points: las horas exactas de cada tarea. Planning Poker: un juego de azar para asignar tareas.",
-  "Story points: la cantidad de líneas de código. Planning Poker: una reunión diaria.",
-  "Story points: el precio del proyecto. Planning Poker: el contrato con el cliente."],
+  "Story points: las horas exactas que demanda cada tarea. Planning Poker: un juego de azar que se usa para repartir las tareas del sprint.",
+  "Story points: la cantidad de líneas de código de cada historia. Planning Poker: la reunión diaria de pie del equipo de desarrollo.",
+  "Story points: el precio económico total del proyecto. Planning Poker: el contrato comercial firmado con el cliente del producto."],
  correct:0,
  explain:"Los story points miden de forma relativa el esfuerzo/complejidad de una historia (no en horas). El Planning Poker es una técnica de estimación por consenso en la que el equipo usa cartas (escala Fibonacci) para acordar el valor."},
 
@@ -1008,9 +1008,9 @@ const QUESTIONS = [
  q:"¿Qué es un MVP (Producto Mínimo Viable)?",
  opts:[
   "La versión más chica que ya entrega valor y permite validar/aprender rápido.",
-  "El producto final completo con todas las funcionalidades.",
-  "Un prototipo descartable sin ningún valor para el usuario.",
-  "El documento de requisitos del sistema."],
+  "El producto final completo, con absolutamente todas las funcionalidades ya implementadas.",
+  "Un prototipo totalmente descartable que no entrega ningún valor real al usuario final.",
+  "El documento formal de especificación de requisitos de todo el sistema completo."],
  correct:0,
  explain:"El MVP (Minimum Viable Product) es la versión más pequeña del producto que ya entrega valor y permite validar hipótesis y aprender rápido del mercado/usuario, con el mínimo esfuerzo."},
 
@@ -1018,9 +1018,9 @@ const QUESTIONS = [
  q:"¿Cuáles son los tres roles de Scrum?",
  opts:[
   "Product Owner (maximiza el valor y prioriza el backlog), Scrum Master (facilita el proceso y quita impedimentos) y Equipo de Desarrollo (construye el incremento).",
-  "Jefe de proyecto, analista y tester.",
-  "Cliente, proveedor y gerente.",
-  "Programador, diseñador y administrador de base de datos."],
+  "El jefe de proyecto que asigna las tareas, el analista funcional que releva los requisitos y el tester que ejecuta todas las pruebas del sistema antes de la entrega.",
+  "El cliente que paga el proyecto, el proveedor que aporta el hardware y los servidores, y el gerente general que supervisa todo el trabajo del equipo.",
+  "El programador que escribe todo el código, el diseñador de la interfaz gráfica de usuario y el administrador encargado de la base de datos del sistema."],
  correct:0,
  explain:"Los tres roles de Scrum son: Product Owner (representa al cliente, prioriza el backlog y maximiza el valor), Scrum Master (facilita el proceso y remueve impedimentos) y Equipo de Desarrollo (autoorganizado, construye el incremento)."},
 
@@ -1028,9 +1028,9 @@ const QUESTIONS = [
  q:"¿Cuál es la responsabilidad principal del Product Owner?",
  opts:[
   "Representar al cliente, priorizar el Product Backlog y maximizar el valor del producto.",
-  "Escribir todo el código del producto.",
-  "Facilitar las ceremonias y quitar impedimentos del equipo.",
-  "Aprobar las compras de hardware de la empresa."],
+  "Escribir todo el código fuente del producto y corregir los errores que van apareciendo.",
+  "Facilitar las ceremonias de Scrum y quitar los impedimentos que frenan al equipo de trabajo.",
+  "Aprobar las compras de hardware y los gastos generales de toda la empresa contratante."],
  correct:0,
  explain:"El Product Owner representa al cliente y al negocio: prioriza y gestiona el Product Backlog y decide qué aporta más valor, asegurando que el equipo construya primero lo más importante."},
 
@@ -1038,9 +1038,9 @@ const QUESTIONS = [
  q:"¿Cuál es el rol del Scrum Master?",
  opts:[
   "Facilitar el proceso Scrum y remover los impedimentos que frenan al equipo.",
-  "Priorizar el backlog y decidir qué se construye.",
-  "Ser el jefe que asigna tareas y controla a cada integrante.",
-  "Programar las funcionalidades más complejas."],
+  "Priorizar el Product Backlog y decidir qué funcionalidades se construyen primero.",
+  "Ser el jefe que asigna las tareas y controla a cada integrante del equipo de trabajo.",
+  "Programar personalmente las funcionalidades más complejas y críticas del producto."],
  correct:0,
  explain:"El Scrum Master es un facilitador y «servidor» del equipo: vela por que se sigan las prácticas de Scrum y remueve los impedimentos. No prioriza el backlog (eso es del Product Owner) ni es un jefe."},
 
@@ -1048,9 +1048,9 @@ const QUESTIONS = [
  q:"¿Qué es un Sprint y cuáles son los eventos de Scrum?",
  opts:[
   "El Sprint es una iteración de 1 a 4 semanas que produce un incremento usable; eventos: Planning, Daily, Review y Retrospective.",
-  "El Sprint es una reunión de 15 minutos; el único evento es el Daily.",
-  "El Sprint es el documento de requisitos; los eventos son las pruebas.",
-  "El Sprint es el rol que prioriza; los eventos son los roles."],
+  "El Sprint es una breve reunión diaria de unos 15 minutos y el único evento de Scrum es el Daily, donde cada uno cuenta lo que hizo.",
+  "El Sprint es el documento formal de requisitos del producto, y los eventos de Scrum son las distintas pruebas del sistema antes de entregarlo.",
+  "El Sprint es el rol encargado de priorizar el backlog, y los eventos de Scrum son en realidad los tres roles que conforman el equipo."],
  correct:0,
  explain:"El Sprint es la iteración de Scrum (de 1 a 4 semanas) que produce un incremento de producto usable. Sus eventos son: Sprint Planning, Daily (reunión diaria), Sprint Review y Retrospective."},
 
@@ -1058,9 +1058,9 @@ const QUESTIONS = [
  q:"¿Cuáles son los 3 pilares de Scrum?",
  opts:[
   "Transparencia, inspección y adaptación.",
-  "Planificación, ejecución y control.",
-  "Roles, eventos y artefactos.",
-  "Análisis, diseño y pruebas."],
+  "Planificación, ejecución y control del proyecto.",
+  "Roles definidos, eventos y artefactos del marco.",
+  "Análisis, diseño, codificación y pruebas."],
  correct:0,
  explain:"Los 3 pilares del control empírico de Scrum son: transparencia (todos ven lo mismo), inspección (se revisa con frecuencia) y adaptación (se ajusta según lo inspeccionado)."},
 
@@ -1068,9 +1068,9 @@ const QUESTIONS = [
  q:"¿Cuál es el flujo correcto de Scrum?",
  opts:[
   "Product Backlog → Sprint Planning → Sprint Backlog → Sprint (con Daily) → Incremento → Review → Retrospective → siguiente sprint.",
-  "Cascada → Diseño → Código → Pruebas → Entrega.",
-  "Obtención → Análisis → Especificación → Validación.",
-  "Inicio → Elaboración → Construcción → Transición."],
+  "Requisitos en cascada → Diseño del sistema → Codificación → Pruebas de integración → Entrega final del producto al cliente.",
+  "Obtención de requisitos → Análisis y negociación → Especificación en el documento ERS → Validación final con el cliente.",
+  "Fase de inicio del proyecto → Fase de elaboración → Fase de construcción del sistema → Fase de transición final."],
  correct:0,
  explain:"El flujo de Scrum: del Product Backlog se selecciona en el Sprint Planning el Sprint Backlog, se ejecuta el Sprint (con Daily) que produce un Incremento, se hace el Sprint Review y la Retrospective, y se repite en el siguiente sprint."},
 
@@ -1078,9 +1078,9 @@ const QUESTIONS = [
  q:"¿Qué es el Product Backlog?",
  opts:[
   "Una lista priorizada de todo lo que el producto necesita.",
-  "El listado de errores encontrados en producción.",
-  "El cronograma fijo de entregas del proyecto.",
-  "El conjunto de pruebas unitarias del sistema."],
+  "El listado completo de los errores encontrados en producción.",
+  "El cronograma fijo y cerrado de las entregas del proyecto.",
+  "El conjunto completo de pruebas unitarias del sistema."],
  correct:0,
  explain:"El Product Backlog es la lista priorizada de todo lo que el producto necesita (funcionalidades, mejoras, correcciones). El Product Owner lo ordena por valor y lo mantiene vivo."},
 
@@ -1088,9 +1088,9 @@ const QUESTIONS = [
  q:"¿Cuál es la diferencia entre Scrum y Kanban?",
  opts:[
   "Scrum trabaja en iteraciones de tiempo fijo (sprints) con roles y eventos definidos; Kanban es flujo continuo en un tablero que limita el WIP, sin sprints ni roles obligatorios.",
-  "Scrum es flujo continuo y Kanban trabaja por sprints.",
-  "Son idénticos.",
-  "Scrum es predictivo y Kanban es cascada."],
+  "Scrum funciona como un flujo continuo en un tablero que limita el trabajo en curso (WIP), mientras que Kanban trabaja por iteraciones de tiempo fijo llamadas sprints, con roles y eventos.",
+  "Son dos marcos de trabajo absolutamente idénticos entre sí, ya que solo cambia el nombre con el que cada empresa o cada equipo de desarrollo decide llamarlos en su trabajo diario.",
+  "Scrum es un modelo de proceso predictivo que planifica absolutamente todo de antemano, mientras que Kanban es básicamente lo mismo que el modelo en cascada tradicional secuencial."],
  correct:0,
  explain:"Scrum: iteraciones de tiempo fijo (sprints), con roles y eventos definidos. Kanban: flujo continuo visualizado en un tablero que limita el trabajo en progreso (WIP), sin sprints ni roles obligatorios."},
 
@@ -1099,9 +1099,9 @@ const QUESTIONS = [
  q:"¿Qué técnica ágil aplican y qué están limitando?",
  opts:[
   "Kanban: limitan el WIP (Work In Progress, trabajo en curso) para mejorar el flujo.",
-  "Scrum: limitan la duración del sprint.",
-  "Cascada: limitan las fases secuenciales.",
-  "XP: limitan la cantidad de tests."],
+  "Scrum: están limitando la duración total de cada uno de los sprints del equipo.",
+  "Cascada: están limitando la cantidad de fases secuenciales del proyecto.",
+  "Extreme Programming (XP): están limitando la cantidad de tests escritos."],
  correct:0,
  explain:"Es Kanban: visualiza el flujo en un tablero y limita el WIP (Work In Progress), es decir la cantidad de tareas en curso simultáneas, para evitar la saturación y mejorar el flujo de trabajo."},
 
@@ -1109,9 +1109,9 @@ const QUESTIONS = [
  q:"¿Qué métricas usa Kanban?",
  opts:[
   "Lead time, cycle time y throughput (con el diagrama de flujo acumulado).",
-  "Story points, velocity y burndown.",
-  "Cobertura, complejidad ciclomática y deuda técnica.",
-  "MRR, churn y CAC."],
+  "Story points, velocity del equipo y el gráfico burndown del sprint.",
+  "Cobertura de tests, complejidad ciclomática y deuda técnica acumulada.",
+  "MRR mensual, tasa de churn de clientes y el CAC del negocio."],
  correct:0,
  explain:"Kanban mide el flujo con: lead time (tiempo total desde el pedido hasta la entrega), cycle time (tiempo de trabajo activo) y throughput (cantidad entregada por unidad de tiempo), apoyándose en el diagrama de flujo acumulado."},
 
@@ -1119,9 +1119,9 @@ const QUESTIONS = [
  q:"¿Cuáles de estas son prácticas de Extreme Programming (XP)?",
  opts:[
   "Pair programming, TDD, integración continua, refactoring, propiedad colectiva del código y cliente en el sitio.",
-  "Sprints, Daily, Review y Retrospective.",
-  "Lead time, cycle time y throughput.",
-  "Inicio, elaboración, construcción y transición."],
+  "Sprints de tiempo fijo, reunión Daily de pie, Sprint Review con el cliente y la Retrospective final del equipo.",
+  "La medición del lead time, del cycle time y del throughput del flujo de trabajo en el tablero del equipo.",
+  "Las fases de inicio, de elaboración, de construcción y de transición del Proceso Unificado (RUP)."],
  correct:0,
  explain:"XP es una metodología ágil centrada en la calidad técnica. Sus prácticas incluyen: programación en parejas (pair programming), desarrollo guiado por pruebas (TDD), integración continua, refactoring, propiedad colectiva del código y cliente en el sitio."},
 
@@ -1129,9 +1129,9 @@ const QUESTIONS = [
  q:"¿Cuál es el foco principal de Scrum, Kanban y XP respectivamente?",
  opts:[
   "Scrum: roles y eventos (sprints). Kanban: limitar el WIP (flujo continuo). XP: calidad del código (TDD, pair).",
-  "Los tres se enfocan en lo mismo: la documentación.",
-  "Scrum: el código; Kanban: los roles; XP: los sprints.",
-  "Scrum: el WIP; Kanban: el código; XP: los eventos."],
+  "Los tres marcos se enfocan exactamente en lo mismo: producir abundante documentación detallada del sistema.",
+  "Scrum se enfoca en el código; Kanban, en los roles del equipo; y XP, en los sprints de tiempo fijo.",
+  "Scrum se enfoca en limitar el WIP; Kanban, en la calidad del código; y XP, en los eventos del equipo."],
  correct:0,
  explain:"Scrum se centra en roles y eventos, trabajando por sprints de tiempo fijo. Kanban se centra en limitar el WIP con flujo continuo. XP se centra en la calidad del código con prácticas técnicas como TDD y pair programming."},
 
@@ -1139,9 +1139,9 @@ const QUESTIONS = [
  q:"¿Cuáles son las 5 fases del Design Sprint?",
  opts:[
   "Entender, idear, decidir, prototipar y probar (un día cada una).",
-  "Planificar, diseñar, codificar, probar y desplegar.",
-  "Inicio, elaboración, construcción, transición y cierre.",
-  "Obtener, analizar, especificar, validar y gestionar."],
+  "Planificar, diseñar, codificar, probar y desplegar el sistema.",
+  "Inicio, elaboración, construcción, transición y cierre final.",
+  "Obtener, analizar, especificar, validar y gestionar requisitos."],
  correct:0,
  explain:"El Design Sprint (de Google Ventures) dura cinco días, uno por fase: entender, idear, decidir, prototipar y probar. Permite validar ideas con usuarios reales antes de invertir en el desarrollo completo."}
 ];
